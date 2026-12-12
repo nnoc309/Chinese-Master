@@ -90,3 +90,32 @@ nav a.selected,#levelNav a.selected{background:#eee8ff;color:#593cb6!important}
 .lesson-head,.lesson-banner{padding:14px;gap:6px}.lesson-banner h2{font-size:18px}
 .paths a:after{font-size:45px}.lesson-grid{gap:14px}
 }
+.dashboard{display:grid;grid-template-columns:minmax(0,1fr) 286px;gap:22px}
+.dashboard>div:first-child{display:flex;flex-direction:column;min-width:0}
+.dashboard .today{flex:1;margin-bottom:22px;padding-inline:5%}
+.dashboard .today h1{font-size:clamp(24px,2.6vw,35px)}
+.dashboard .today .friend{width:33%;flex-shrink:0}
+.quick,.week{display:flex;justify-content:space-between;gap:10px}
+.quick a,.goals{background:white;border:1px solid var(--line);border-radius:20px;box-shadow:0 4px 0 #ebe8fa}
+.quick a{flex:1;text-align:center;padding:14px 2px;font-size:14px;font-weight:700;color:var(--ink)}
+.quick b{display:block;border-radius:15px;background:#ffe2ee;color:#b82f64;width:46px;line-height:46px;font-size:24px;margin:0 auto 6px}
+.quick a:nth-child(2) b{background:#fff0ce;color:#a74b0e}
+.quick a:nth-child(3) b{background:#d4f9ef;color:#066d61}
+.quick a:nth-child(4) b{background:#ddeaff;color:#135dad}
+.quick a:hover,.goals a:hover{color:var(--blue);background:#faf9ff}
+.goals{padding:19px}.goals select{padding:4px;border-radius:8px}
+.dial{margin:14px auto;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(closest-side,white 82%,transparent 84%),conic-gradient(#7257ee var(--done),#eeeaff 0);width:132px;height:132px;border-radius:50%}
+.dial strong{font-size:25px}.dial small,.week{color:var(--muted)}
+.week{gap:3px;font-size:12px;text-align:center;margin:0 0 18px}
+.week b{display:block;background:#f5f4ff;border-radius:50%;width:26px;line-height:26px;margin-top:5px}
+.week .activeDay{color:#086355;background:#baf4dc}
+.goals a{display:flex;justify-content:space-between;padding:13px 0;border-top:1px solid var(--line);font-size:14px}
+.study{max-width:710px;margin:20px auto;padding:clamp(18px,4vw,42px)}
+.study h1{margin:8px 0 24px}.study h2{background:#efeaff;padding:18px;border-radius:16px;color:#5335ad}.study h3{font:600 29px/1.6 system-ui;margin:18px 0 5px}
+.study .pick{font-size:23px;min-width:70px;margin:6px 6px 0 0}
+.study details,.study form{margin:20px 0}.study summary{cursor:pointer}
+.study input{width:100%;margin-bottom:10px;font-size:23px}.study .reaction{margin-top:18px;display:flex;align-items:center;gap:15px;padding:14px;border-radius:18px;flex-wrap:wrap}
+[data-pin][aria-pressed=true],[data-remove]{color:#aa5800;background:#fff1cc}
+.vocabrow .actions{flex-wrap:wrap}
+@media(max-width:1150px){.dashboard{grid-template-columns:1fr}.goals{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;align-items:center}.dial{grid-row:1/3;grid-column:2;margin:0}.week{margin:0}}
+@media(max-width:610px){.dashboard{gap:16px}.dashboard .today h1{font-size:20px}.quick{gap:5px}.quick a{font-size:12px;border-radius:14px;padding:9px 0}.goals{grid-template-columns:1fr auto;padding:12px;gap:6px}.dial{width:78px;height:78px;font-size:10px}.dial strong{font-size:14px}.goals a{grid-column:1/-1;padding:8px 0}.goals .row{font-size:13px}.week b{width:22px;line-height:22px}.week{font-size:10px}.study .character{width:70px}}
