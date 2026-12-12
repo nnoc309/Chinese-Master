@@ -15,3 +15,36 @@ aside{width:246px;padding:24px 14px}.brand{font-size:16px}.brand small{font-size
 @keyframes buddy-idle{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 @media(prefers-reduced-motion:reduce){.reaction *{animation:none!important}}
 @media(max-width:600px){.lesson-head .character-large,.lesson-banner .character-large{width:86px}.lesson-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.lesson-tile{padding:12px}.lesson-tile h2{font-size:18px}.reaction-avatar .character{width:66px}}
+
+/* Study dashboard */
+:root{--bg:#f6f7f2;--ink:#183934;--blue:#10685d;--line:#dde6df;--light:#e3f2e9;--muted:#576e69}
+.brand{margin-bottom:8px}nav a,#levelNav a{padding-block:7px}
+header{height:60px}#main{max-width:1100px}
+.today{display:flex;align-items:center;justify-content:space-between;background:radial-gradient(circle at 82% 115%,#477d70 0 24%,transparent 24.2%),radial-gradient(circle at 87% 35%,#ffe2a2 0 9%,transparent 9.2%),linear-gradient(115deg,#133e39,#226459);padding:32px 6%;border-radius:24px;color:white}
+.today small{color:#cde9da;font-weight:700;letter-spacing:1px}
+.today h1{margin:12px 0 6px;font-size:clamp(26px,3vw,42px)}
+.today h1 span{color:#ffce83}.today p{color:#deefe9;margin-bottom:24px}
+.today a{color:white;margin-left:16px;font-weight:600}
+#resume{background:#ffda93;color:#223e35;border:0;padding:13px 22px}
+.today .friend{text-align:center;width:26%;margin:0}
+.friend .character{width:100%;max-width:190px;height:auto;display:block;margin:auto}
+.friend b{font-size:13px;background:#133e39;padding:5px 14px;border-radius:18px}
+.shortcuts,.paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:16px 0}
+.shortcuts a,.paths a{background:white;border:1px solid var(--line);padding:16px;border-radius:16px;font-weight:650;text-align:center}
+.shortcuts a:hover,.paths a:hover{border-color:var(--blue);box-shadow:0 5px 16px #1839340c}
+.pathTitle{margin-top:30px;font-size:23px}
+.paths a{text-align:left;padding:20px;color:var(--ink)}
+.paths strong{color:var(--blue);font-size:13px}
+.paths b{display:block;font-size:18px;margin:5px 0 15px}
+.paths .bar{margin-bottom:7px;height:6px}.paths .bar i{background:#29967e}
+.paths small,.credits{color:var(--muted);font-size:13px;font-weight:500}
+.credits{margin-top:26px}
+@media(max-width:960px){.paths{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){
+#main{padding:15px}.today{padding:22px 15px;border-radius:18px}
+.today h1{font-size:21px}.today p,.today a,.today small,#resume{font-size:12px}
+#resume{padding:11px}.today a{margin-left:6px}.friend b{font-size:10px;padding:4px}
+.shortcuts,.paths{gap:8px}.shortcuts a{font-size:12px;padding:12px 4px}
+.paths a{padding:13px}.paths b{font-size:15px}.paths small{font-size:11px}
+.lesson-grid{grid-template-columns:1fr}.lesson-tile{min-width:0}
+}
