@@ -37,17 +37,13 @@ function route(){window.scrollTo(0,0);const [v,n]=location.hash.slice(1).split('
 function sidebar(){const ns=[['home','⌂','Trang chủ'],['review','◷','Ôn tập'],['progress','▥','Tiến độ'],['companions','✦','Bạn đồng hành'],['writing','文','Luyện viết'],['speaking','♫','Luyện nói'],['tutor','聊','Gia sư AI']];$('nav').innerHTML=ns.map(([v,i,t])=>'<a class="'+(view===v?'selected':'')+'" href="#'+v+(v==='review'?'/'+level:'')+'"><span class="navicon">'+i+'</span>'+t+'</a>').join('');$('levelNav').innerHTML=labels.map((l,i)=>'<a class="'+(view==='level'&&level===i+1?'selected':'')+'" href="#level/'+(i+1)+'"><span class="navicon">0'+(i+1)+'</span>HSK '+(i+1)+'<span class="muted small" style="margin-left:auto">'+counts[i]+'</span></a>').join('');$('breadcrumb').textContent=view==='level'?'Giáo trình / HSK '+level:{home:'Trang chủ',review:'Ôn tập',progress:'Tiến độ',sources:'Nguồn dữ liệu',companions:'Bạn đồng hành',writing:'Luyện viết',speaking:'Luyện nói',tutor:'Gia sư AI'}[view];metrics()}
 function home(){
  let last;
- try{last=JSON.parse(localStorage.getItem('cm-last-'+!!official))}catch{}
- const n=last?.n||level, total=Math.ceil(counts[n-1]/LESSON_SIZE);
- let i=Math.min(last?.i||0,total-1);
- if(state.lessons[lessonKey(n,i)]?.passed){
-   const next=Array.from({length:total},(_,k)=>(i+k+1)%total).find(k=>!state.lessons[lessonKey(n,k)]?.passed);
-   if(next!==undefined)i=next;
- }
+ try{last=JSON.parse(localStorage.getItem('cm-last-'+thematic+!!official))}catch{}
+ const n=last?.n||level,i=last?.i||0;
+ const headline=last?.title||(thematic?(n===1?'Lần đầu gặp mặt':'Khám phá chủ đề'):'Bài 1');
  const c=companionIndex();
  app.innerHTML=`<section class="today">
- <div><small>HSK ${n}　 /　 ${labels[n-1]}</small>
- <h1>Bài ${i+1} <span>·</span> ${Math.min(20,counts[n-1]-20*i)} từ vựng</h1>
+ <div><small>HSK ${n}　 /　 Bài ${i+1}</small>
+ <h1>${e(headline)}</h1>
  <p>Hôm nay bạn đã luyện ${state.days[today()]||0} lượt.</p>
  <button id="resume">${last?'Học tiếp':'Bắt đầu học'}　→</button>
  <a href="#level/${n}">Chọn bài</a></div>
@@ -63,12 +59,81 @@ function home(){
 const LESSON_SIZE=20;
 let lessonNo=0,lessonWords=[],lessonAll=[],lessonActive=false;
 state.lessons ||= {};
-const lessonKey=(n,i)=>(official?'2025':'reference')+'-'+n+'-'+i;
-function lessonParts(words){return Array.from({length:Math.ceil(words.length/LESSON_SIZE)},(_,i)=>words.slice(i*LESSON_SIZE,(i+1)*LESSON_SIZE))}
-function lessonOverview(words){lessonAll=words;lessonActive=false;const groups=lessonParts(words);const completed=groups.filter((_,i)=>state.lessons[lessonKey(level,i)]?.passed).length;app.innerHTML='<div class="lesson-head"><div><span class="eyebrow">LỘ TRÌNH HỌC TỪ VỰNG</span><h1>HSK '+level+' · '+labels[level-1]+'</h1><p class="muted">'+words.length+' mục từ · '+groups.length+' bài · '+completed+' bài đã đạt</p></div>'+avatar(companionIndex(),true)+'</div><div class="card"><div class="row between"><h2>Tiến độ cấp độ</h2><strong>'+completed+'/'+groups.length+' bài</strong></div><div class="bar"><i style="width:'+completed/Math.max(1,groups.length)*100+'%"></i></div></div><div class="row between sectiontitle"><h2>Danh sách bài học</h2><button id="allWords">Xem tất cả từ vựng</button></div><p class="muted">Mỗi bài tối đa 20 từ, chia theo thứ tự danh mục. Các bài trắc nghiệm chỉ dùng nghĩa tiếng Việt.</p><div class="lesson-grid">'+groups.map((a,i)=>{let result=state.lessons[lessonKey(level,i)],known=a.filter(w=>state.review[key(w)]?.stage>0).length;return '<button class="lesson-tile '+(result?.passed?'lesson-passed':'')+'" data-lesson="'+i+'"><div class="row between"><span class="lesson-number">'+String(i+1).padStart(2,'0')+'</span><span class="small '+(result?.passed?'pass-text':'muted')+'">'+(result?.passed?'✓ Đã đạt':'Chưa hoàn thành')+'</span></div><h2>Bài '+(i+1)+'</h2><p class="lesson-preview">'+a.slice(0,4).map(w=>e(w.h)).join(' · ')+'</p><p class="muted small">'+a.length+' từ · '+known+' đã nhớ'+(result?' · Tốt nhất '+result.best+'%':'')+'</p><div class="bar"><i style="width:'+known/a.length*100+'%"></i></div></button>'}).join('')+'</div>';$('allWords').onclick=()=>{lessonActive=false;levelPage(words)};app.querySelectorAll('[data-lesson]').forEach(b=>b.onclick=()=>openLesson(Number(b.dataset.lesson)))}
-function openLesson(i){const groups=lessonParts(lessonAll);if(i<0||i>=groups.length)return;try{localStorage.setItem('cm-last-'+!!official,JSON.stringify({n:level,i}))}catch{}window.scrollTo(0,0);lessonNo=i;lessonWords=groups[i];lessonActive=true;search='';filter='all';pg=0;onlyVi=false;levelPage(lessonWords)}
-function lessonHeader(){if(!lessonActive)return;const panel=document.createElement('div');panel.className='lesson-banner';panel.innerHTML='<div><button id="backLessons">← Danh sách bài</button><span class="eyebrow">HSK '+level+' / BÀI '+(lessonNo+1)+'</span><h2>Học '+lessonWords.length+' từ mới</h2><p class="muted">Đọc từ vựng trước, sau đó luyện tập hoặc kiểm tra cả bài.</p></div>'+avatar(companionIndex(),true);app.prepend(panel);$('backLessons').onclick=()=>navigate('level',level);const controls=document.createElement('div');controls.className='row lesson-controls';controls.innerHTML='<button id="wholeLesson" class="primary">Kiểm tra cả bài</button><button id="nextLesson" '+(lessonNo+1>=lessonParts(lessonAll).length?'disabled':'')+'>Bài tiếp theo →</button>';$('list').after(controls);$('wholeLesson').onclick=()=>start('quiz',lessonWords,lessonWords.length,true);$('nextLesson').onclick=()=>openLesson(lessonNo+1)}
-function saveLessonResult(r){if(!r.lessonTest||r.saved)return;r.saved=true;const k=lessonKey(level,r.lesson),old=state.lessons[k]||{},percent=Math.round(r.score/r.deck.length*100);state.lessons[k]={best:Math.max(old.best||0,percent),passed:!!old.passed||percent>=80,last:percent};save()}
+const lessonKey=(n,i)=>(thematic?'topic1-':'')+(official?'2025':'reference')+'-'+n+'-'+i;
+let thematic=true;
+try{thematic=localStorage.getItem('cm-order')!=='old'}catch{}
+const basics=[["Lần đầu gặp mặt", "你好 你 您 我 他 她 我们 你们 他们 她们 叫 名字 谁 姓 认识 介绍 见面 朋友 见 再见"], ["Lời chào và phép lịch sự", "请 请问 请进 请坐 谢谢 不客气 对不起 没关系 没什么 没事儿 帮 帮忙 好 不用 行"], ["Gia đình của mình", "家 家人 爸 爸爸 妈 妈妈 哥 哥哥 姐 姐姐 弟 弟弟 妹 妹妹 儿子 女儿 奶奶 爷爷 孩子"], ["Những người xung quanh", "男 女 男孩儿 女孩儿 男人 女人 男生 女生 男朋友 女朋友 小孩儿 小朋友 老人 人 先生 小姐 别人 们"], ["Đếm từ một đến một trăm", "零 一 二 三 四 五 六 七 八 九 十 百 两 第 第二 几 多少"], ["Mình ăn gì nhé?", "吃 吃饭 饭 米饭 面包 面条儿 菜 肉 水果 包子 鸡蛋 好吃 饭店 早饭 午饭 晚饭 饿"], ["Gọi đồ uống", "喝 渴 茶 水 奶 牛奶 杯 杯子"], ["Ngày tháng và sinh nhật", "今天 昨天 明天 后天 前天 日 日期 年 今年 明年 去年 生日 新年 月 星期 星期日 星期天 岁 半年"], ["Một ngày của mình", "早 早上 上午 中午 下午 晚 晚上 白天 半天 起床 睡 睡觉 休息 洗 起 起来"], ["Xem giờ và hẹn gặp", "时间 时候 现在 小时 点 分 半 马上 一会儿 一下儿 等 先 最后 正 正在"], ["Ngôi trường thân quen", "学校 大学 小学 中学 学院 学生 大学生 小学生 中学生 老师 同学 教学楼 图书馆 班 上学 放学"], ["Trong lớp học", "课 上课 下课 课文 课本 书 本 本子 页 书包 读 读书 写 听写 考 考试 学 学习 教 知识"], ["Đi chợ và mua sắm", "钱 钱包 买 贵 商场 商店 书店 块 毛 元 东西 找 包 试 便宜 卖"], ["Nhà cửa và đồ dùng", "房间 房子 家里 在家 回家 住 楼 楼上 楼下 床 桌子 门 门口 洗手间 间 干净"], ["Đi lại trong thành phố", "车 车票 车站 车上 上车 下车 打车 开车 汽车 火车 机场 机票 飞机 飞 票 站"], ["Hỏi đường", "路 路口 路上 马路 走 走路 地图 地点 地方 东 东边 西 西边 南 南边 北 北边 远 哪儿 哪里"], ["Xác định vị trí", "上 下 上边 下边 前 前边 后 后边 左 左边 右 右边 里 里边 外 外边 中 中间 旁边 地上"], ["Ở đây hay ở kia?", "这 这里 这儿 这边 这些 那 那里 那儿 那边 那些 哪 哪些 什么 怎么 干什么"], ["Đi và về", "来 来到 去 到 回 回到 回来 回去 进 进来 进去 出 出来 出去 过 从 向"], ["Thời tiết và cảnh vật", "天气 天 雨 下雨 风 冷 热 山 花 树"], ["Khi bạn bị ốm", "病 病人 生病 看病 医生 医院 身体 身上 口 手 累"], ["Sở thích cuối tuần", "爱好 玩儿 好玩儿 唱 唱歌 歌 听 好听 电影 电影院 门票 球 打球 跑 运动 一块儿 一起"], ["Điện thoại và Internet", "电 打电话 电话 电脑 电视 电视机 手机 上网 网上 网友"], ["Công việc và nghỉ phép", "工人 工作 上班 下班 忙 开会 请假 放假 准备 做 干 事"], ["Nói về cảm xúc", "爱 喜欢 笑 开玩笑 高兴 生气 想 觉得 认真"], ["Kích thước và đặc điểm", "大 小 高 老 新 重 快 慢 多 少 难 白 好看 坏 差 不大 有名 重要"], ["Trò chuyện bằng tiếng Trung", "汉语 汉字 字 中文 外语 话 说 说话 问 回答 告诉 听到 听见 明白"], ["Ghi nhớ và nhận biết", "记 记住 记得 忘 忘记 知道 看 看见 看到 找到 得到"], ["Quốc gia và ngôn ngữ", "中国 北京 国 国家 国外 外国"], ["Thao tác hằng ngày", "坐 坐下 拿 放 给 送 开 打开 关 关上 用 穿 衣服 动 动作 打"], ["Đồng ý và phủ định", "是 是不是 不 没 没有 有 对 不对 错 好 别 不用 能 会 要"], ["Số lượng và đơn vị", "个 次 一半 一点儿 一些 有的 有些 有一些 号 一边 半 几"], ["Tần suất và thứ tự", "常 常常 有时 有时候 上次 下次 再 就 还 还有 也 都"], ["So sánh và nhấn mạnh", "一样 比 别的 非常 很 太 最 最好 真 真的 有用"], ["Trợ từ và từ nối", "的 了 吗 吧 呢 着 地 在 和 跟 还是 子"]];
+const topics=[
+ ['Nhà mình có những ai?','爸妈父母哥弟姐妹爷奶叔婆姨夫妻婚孩孙亲戚嫂婴祖','family|daughter|son|cousin|wife|husband|uncle|aunt|grandfather|baby|parents'],
+ ['Chào hỏi và làm quen','你好您谁我他她们姓叫谢再见朋客','hello|welcome|greet|sorry|thanks|name|friend|goodbye|please|introduce'],
+ ['Ăn gì hôm nay?','饭菜吃喝果餐肉米茶糖饿饱饺鱼鸡蛋汤酒咖啡糕厨盐油味粮奶饮豆蔬饼面包','eat|food|drink|meal|fruit|bread|vegetable|rice|water|cook|dish|soup|sweet|delicious|restaurant'],
+ ['Một ngày ở trường','学课校师书读写考班教笔字词题练习卷诗文典','school|study|learn|student|teacher|exam|education|university|read|write|homework|language|book|class'],
+ ['Mấy giờ rồi?','时分秒昨晨晚早今明年周月季午点期岁春夏秋冬久暂刻','time|hour|minute|second|week|year|day|morning|evening|night|always|often|sometimes|already|before|after|recently|soon|usually|immediately'],
+ ['Đi đâu và đi bằng gì?','车机船票路铁站旅游驾骑驶飞港桥街途','travel|bus|car|drive|train|road|taxi|plane|airport|station|hotel|traffic|bicycle|trip'],
+ ['Đi chợ và mua sắm','买卖钱价贵便宜商店付元块币货费购银折贸','buy|sell|money|pay|cost|price|expensive|cheap|shop|market|bank|cash|goods'],
+ ['Cơ thể và sức khỏe','医病药疼痛健康脑牙腿眼耳嘴脸鼻血脚胸腰胃伤治累睡醒命','health|hospital|doctor|sick|illness|body|arm|hand|head|hair|foot|heart|rest|sleep|medicine'],
+ ['Ngôi nhà của mình','家房室床门窗桌椅灯楼厅墙洗住院厕园家具','home|house|room|door|table|chair|floor|kitchen|garden|building|clean|live'],
+ ['Thời tiết và thiên nhiên','雨雪风晴云天气冷热山河海江树花草鸟猫狗动物林森岛湖阳星土','weather|rain|sky|sun|cold|hot|warm|animal|plant|nature|air|tree|earth|river|sea|mountain|environment'],
+ ['Đếm và đo lường','一二三四五六七八九十百千万零两半数几多少量斤公尺倍亿寸','number|amount|many|much|some|few|measure|meter|kilogram|pair|percent|hundred|thousand'],
+ ['Hỏi đường và vị trí','东南西北左右上下里外前后旁边远近方位层处这那哪','place|direction|where|here|there|near|far|inside|outside|left|right|between|middle|center|position'],
+ ['Cảm xúc và tính cách','爱喜欢怕怒笑哭乐兴烦忧情惊害趣感恨幸福胆愁','feel|like|happy|sad|love|enjoy|fear|angry|worry|afraid|excited|emotion|desire|hope|wish|kind|honest'],
+ ['Quần áo và màu sắc','衣穿裤鞋裙帽色红白黑蓝绿黄紫粉戴服装','wear|clothes|dress|color|shirt|coat|shoes|clothing'],
+ ['Giải trí và thể thao','玩球歌舞唱影剧画音赛跑跳泳艺琴娱戏','sport|game|play|music|film|movie|art|exercise|dance|sing|picture|photo'],
+ ['Công việc và kinh doanh','工职业公司务产经厂业资劳赚薪岗企营管','work|company|job|business|office|manager|employee|industry|trade|economy|economic|product|project|plan|meeting'],
+ ['Liên lạc và công nghệ','网电脑话信媒邮讯报视软码传器技术','phone|online|computer|internet|information|news|message|call|technology|machine|website'],
+ ['Đất nước và xã hội','国民政府法律城村市县省社族区世界军官权众','country|city|society|government|public|national|people|law|state|social|political|village'],
+ ['Nói chuyện và trao đổi','说问答讲谈言诉议聊告语论读解表','say|speak|tell|ask|answer|discuss|explain|talk|express|suggest|agree|opinion'],
+ ['Di chuyển và hành động','来去走回到进出入开关离带拿送放坐站起穿过向推拉打提','go|come|walk|move|bring|take|return|enter|leave|sit|stand|arrive|give|put|carry|open|close'],
+ ['Miêu tả sự vật','大小短长高低新旧美快慢轻重难简易强弱清楚别特别样深浅细粗宽厚','big|small|long|short|new|old|good|bad|great|different|same|very|easy|hard|difficult|beautiful|important|high|low|large|special'],
+ ['Suy nghĩ và lựa chọn','想知认懂觉决记忘考选思意理愿定判断','think|know|understand|choose|decide|believe|consider|remember|mind|idea|reason|meaning'],
+ ['Cách đặt câu','吗呢了的得地吧啊不没有是在为就都也还又更最和或但因所以能会可以要让如果才被把而着对从跟比于很','particle|conjunction|adverb|preposition|classifier|pronoun|used|suffix|prefix|can|must|should|may|not|only|also'],
+ ['Quan hệ và hợp tác','合协互帮助伴交流团组际结关','cooperate|cooperation|relationship|group|team|member|together|help|support|contact|join|participate'],
+ ['Thay đổi và phát triển','变发展改增加减少升降扩创造成转改革','change|develop|increase|reduce|improve|become|grow|progress|growth|development|create'],
+ ['Mục tiêu và kết quả','标效果原因成功败利失完决策计设求需任务','result|effect|purpose|goal|cause|success|succeed|achieve|fail|finish|complete|method|problem|solution'],
+ ['An toàn và rủi ro','险危险安救保防灾警消抢事故急','danger|safe|risk|protect|accident|security|safety|dangerous|emergency|avoid|prevent'],
+ ['Đồ vật và vật liệu','铁石金木纸塑料布钢板瓶盒包工具品材件','material|object|thing|paper|wood|metal|tool|piece|box|bag|bottle|equipment'],
+ ['Truyền thống và lễ hội','节庆礼俗历史古代宗神典祝','history|tradition|festival|celebrate|traditional|custom|culture|ancient|historical'],
+ ['Mức độ và phạm vi','范围程度普通极达至全共部分很太各每类种般任何超主基','all|every|each|common|ordinary|general|whole|part|most|main|especially|range|degree|various|certain'],
+ ['Việc làm thường ngày','','to'],
+ ['Từ miêu tả và trạng thái','','.*(?:able|ful|ive|ous|less|al|ly|ic|ed)'],
+ ['Từ vựng tổng hợp','','']
+].map(([name,chars,terms])=>({name,chars,match:new RegExp('^(?:'+terms+')\\b','i')}));
+function topicFor(w){
+ const special={'结果':25,'加油':23,'酒店':5,'面前':11,'常见':29,'好久':4,'好像':20,'见到':19,'见过':19,'其他':22,'它们':22,'正好':20,'习惯':30,'牛奶':2,'动物园':9,'春节':28,'爱人':0,'爱情':12,'生日':4,'开会':15,'手机':16,'电话':16,'飞机':5,'机场':5,'图书馆':3,'银行':6,'火车':5,'电影':14,'衣服':13,'工作':15,'学习':3,'天气':9,'苹果':2,'同学':3,'中国':17,'电脑':16,'电视':16,'水果':2,'科学':16,'科学家':16,'地铁':5,'老师':3,'大米':2,'面包':2,'面条':2,'名字':1,'学生':3};
+ if(Object.hasOwn(special,w.h))return special[w.h];
+ const en=(w.en||'').replace(/^\([^)]*\)\s*/,'').split(/[;,/]/)[0].trim();
+ const clean=en.replace(/^(?:to |a |an |the )/i,'');
+ const direct=topics.slice(0,-3).findIndex(t=>t.match.test(clean));
+ if(direct>=0)return direct;
+ for(const ch of w.h){if(w.h.length>1&&'一二三四五六七八九十高小大小长好分家来过电开在不生日子能水上下来时间'.includes(ch))continue;const k=topics.findIndex(t=>t.chars.includes(ch));if(k>=0)return k}
+ return /^to /.test(en)?topics.length-3:topics.at(-2).match.test(clean)?topics.length-2:topics.length-1
+}
+function lessonParts(words){
+ if(!thematic)return Array.from({length:Math.ceil(words.length/20)},(_,i)=>Object.assign(words.slice(i*20,i*20+20),{title:'Bài '+(i+1)}));
+ const bins=topics.map(()=>[]),out=[];
+ const rest=new Set(words);
+ if(level===1)for(const [title,list] of basics){
+ const names=list.split(' '),a=[...rest].filter(w=>names.includes(w.h)).sort((a,b)=>names.indexOf(a.h)-names.indexOf(b.h));
+ if(a.length>=4){split(a,title);a.forEach(w=>rest.delete(w))}
+ }
+ rest.forEach(w=>bins[topicFor(w)].push(w));
+ const small=[];
+ function split(arr,name){
+ const count=Math.ceil(arr.length/20);
+ for(let i=0;i<count;i++){
+ const group=arr.slice(Math.floor(i*arr.length/count),Math.floor((i+1)*arr.length/count));
+ group.title=name+(count>1?' · Phần '+(i+1):'');out.push(group)
+ }}
+ bins.forEach((a,k)=>a.length<4?small.push(...a):split(a,topics[k].name));
+ if(small.length&&small.length<4&&out.some(g=>g.length+small.length<=20))out.findLast(g=>g.length+small.length<=20).push(...small);
+ else split(small,'Mở rộng vốn từ');
+ return out
+}
+function lessonOverview(words){lessonAll=words;lessonActive=false;const groups=lessonParts(words);const completed=groups.filter((_,i)=>state.lessons[lessonKey(level,i)]?.passed).length;app.innerHTML='<div class="lesson-head"><div><span class="eyebrow">LỘ TRÌNH HỌC TỪ VỰNG</span><h1>HSK '+level+' · '+labels[level-1]+'</h1><p class="muted">'+words.length+' mục từ · '+groups.length+' bài · '+completed+' bài đã đạt</p></div>'+avatar(companionIndex(),true)+'</div><div class="card"><div class="row between"><h2>Tiến độ cấp độ</h2><strong>'+completed+'/'+groups.length+' bài</strong></div><div class="bar"><i style="width:'+completed/Math.max(1,groups.length)*100+'%"></i></div></div><div class="row between sectiontitle"><h2>Danh sách bài học</h2><button id="allWords">Xem tất cả từ vựng</button></div><p class="muted"><button id="orderMode">'+(thematic?'Xem thứ tự cũ':'Học theo chủ đề')+'</button>　'+(thematic?'Học theo chủ đề · Tối đa 20 từ/bài':'Thứ tự danh mục · Điểm bài cũ')+'</p><div class="lesson-grid">'+groups.map((a,i)=>{let result=state.lessons[lessonKey(level,i)],known=a.filter(w=>state.review[key(w)]?.stage>0).length;return '<button class="lesson-tile '+(result?.passed?'lesson-passed':'')+'" data-lesson="'+i+'"><div class="row between"><span class="lesson-number">'+'Bài '+String(i+1).padStart(2,'0')+'</span><span class="small '+(result?.passed?'pass-text':'muted')+'">'+(result?.passed?'✓ Đã đạt':'Chưa hoàn thành')+'</span></div><h2>'+e(a.title)+'</h2><p class="lesson-preview">'+a.slice(0,4).map(w=>e(w.h)).join(' · ')+'</p><p class="muted small">'+a.length+' từ · '+known+' đã nhớ'+(result?' · Tốt nhất '+result.best+'%':'')+'</p><div class="bar"><i style="width:'+known/a.length*100+'%"></i></div></button>'}).join('')+'</div>';$('orderMode').onclick=()=>{thematic=!thematic;try{localStorage.setItem('cm-order',thematic?'topic':'old')}catch{}lessonOverview(words)};$('allWords').onclick=()=>{lessonActive=false;levelPage(words)};app.querySelectorAll('[data-lesson]').forEach(b=>b.onclick=()=>openLesson(Number(b.dataset.lesson)))}
+function openLesson(i){const groups=lessonParts(lessonAll);if(i<0||i>=groups.length)return;try{localStorage.setItem('cm-last-'+thematic+!!official,JSON.stringify({n:level,i,title:groups[i].title}))}catch{}window.scrollTo(0,0);history.replaceState(null,"","#level/"+level+"/"+(i+1));lessonNo=i;lessonWords=groups[i];lessonActive=true;search='';filter='all';pg=0;onlyVi=false;levelPage(lessonWords)}
+function lessonHeader(){if(!lessonActive)return;const panel=document.createElement('div');panel.className='lesson-banner';panel.innerHTML='<div><button id="backLessons">← Danh sách bài</button><span class="eyebrow">HSK '+level+' / BÀI '+(lessonNo+1)+'</span><h2>'+e(lessonWords.title)+'</h2><p class="muted">Đọc từ vựng trước, sau đó luyện tập hoặc kiểm tra cả bài.</p></div>'+avatar(companionIndex(),true);app.prepend(panel);$('backLessons').onclick=()=>navigate('level',level);const controls=document.createElement('div');controls.className='row lesson-controls';controls.innerHTML='<button id="wholeLesson" class="primary">Kiểm tra cả bài</button><button id="nextLesson" '+(lessonNo+1>=lessonParts(lessonAll).length?'disabled':'')+'>Bài tiếp theo →</button>';$('list').after(controls);$('wholeLesson').onclick=()=>start('quiz',lessonWords,lessonWords.length,true);$('nextLesson').onclick=()=>openLesson(lessonNo+1)}
+function saveLessonResult(r){if(!r.lessonTest||r.saved)return;r.saved=true;const k=lessonKey(level,r.lesson),old=state.lessons[k]||{},percent=Math.round(r.score/r.deck.length*100);if(percent>=80){const g=lessonParts(lessonAll),next=g.findIndex((a,i)=>i>r.lesson&&!state.lessons[lessonKey(level,i)]?.passed);if(next>=0)try{localStorage.setItem('cm-last-'+thematic+!!official,JSON.stringify({n:level,i:next,title:g[next].title}))}catch{}}
+state.lessons[k]={best:Math.max(old.best||0,percent),passed:!!old.passed||percent>=80,last:percent};save()}
 const praise=['太棒了！ Tuyệt vời!','真厉害！ Bạn làm tốt lắm!','答对了！ Chính xác rồi!','继续加油！ Tiếp tục phát huy!','很好！ Tiến bộ rõ rệt!'];
 const encourage=['没关系！ Không sao, thử lại nhé.','再试一次！ Lần sau sẽ tốt hơn.','别着急！ Nhớ đáp án rồi ôn lại nhé.','加油！ Mỗi lỗi sai là một cơ hội học.'];
 function reaction(r){const i=companionIndex(),c=companions[i];const panel=document.createElement('div');panel.className='practice-buddy reaction '+(r.done?(r.ok?'reaction-good':'reaction-bad'):'reaction-idle');panel.setAttribute('role','status');panel.innerHTML='<div class="reaction-avatar">'+avatar(i,true)+(r.done?'<span class="reaction-mark">'+(r.ok?'✓':'×')+'</span>':'')+'</div><div class="reaction-speech"><strong>'+c.name+'</strong><p>'+ (r.done?(r.ok?praise[r.i%praise.length]:encourage[r.i%encourage.length]):'Thử nhớ đáp án trước nhé!')+'</p></div>';return panel}
