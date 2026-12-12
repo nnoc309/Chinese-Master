@@ -119,3 +119,15 @@ nav a.selected,#levelNav a.selected{background:#eee8ff;color:#593cb6!important}
 .vocabrow .actions{flex-wrap:wrap}
 @media(max-width:1150px){.dashboard{grid-template-columns:1fr}.goals{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;align-items:center}.dial{grid-row:1/3;grid-column:2;margin:0}.week{margin:0}}
 @media(max-width:610px){.dashboard{gap:16px}.dashboard .today h1{font-size:20px}.quick{gap:5px}.quick a{font-size:12px;border-radius:14px;padding:9px 0}.goals{grid-template-columns:1fr auto;padding:12px;gap:6px}.dial{width:78px;height:78px;font-size:10px}.dial strong{font-size:14px}.goals a{grid-column:1/-1;padding:8px 0}.goals .row{font-size:13px}.week b{width:22px;line-height:22px}.week{font-size:10px}.study .character{width:70px}}
+.sentenceLink{display:flex;align-items:center;gap:16px;background:linear-gradient(108deg,#39268e,#6b3bd2 72%,#874ee7);color:white;border-radius:20px;margin:26px 0;padding:18px 24px;box-shadow:0 5px #ded6ff}
+.sentenceLink span{background:#ffe680;color:#513c8a;border-radius:16px;display:grid;place-items:center;width:50px;height:50px;font-size:28px;transform:rotate(-6deg)}
+.sentenceLink b{font-size:19px}.sentenceLink small{display:block;color:#eeeaff}.sentenceLink strong{margin-left:auto}
+.context .bar{margin:20px 0 32px}.context>h3{font-size:clamp(26px,3vw,37px);text-wrap:balance}
+.options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:24px 0}
+.options button{font-size:clamp(17px,2vw,23px);color:#473398;background:#f4f1ff;border-color:#ddd4ff;padding:15px 3px;box-shadow:0 3px #ddd4ff}
+.options .correct,.feedback.yes{background:#dcf9ed;color:#09654f;opacity:1}
+.options .incorrect,.feedback.no{background:#ffebed;color:#9e2948;opacity:1}
+.feedback{padding:18px;border-radius:16px}.feedback h3{margin-top:8px}
+.nextCase{display:inline-block;padding:10px 15px;background:#5941c9;color:white;border-radius:12px;margin:10px 12px 10px 0;font-weight:650}
+.miss{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0;border-top:1px solid var(--line)}.miss strong{font-size:24px}.miss button{flex-shrink:0}.miss p{margin:0}.miss small{color:#a52e52}
+@media(max-width:550px){.sentenceLink{padding:14px;gap:10px}.sentenceLink b{font-size:15px}.sentenceLink strong{font-size:12px}.sentenceLink small{font-size:11px}.sentenceLink span{width:36px;height:36px;font-size:21px}.options{gap:6px}}
