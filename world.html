@@ -1,4 +1,4 @@
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Phố đèn lồng · Chinese Master</title>
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Thành phố đèn lồng · Chinese Master</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#15565c;color:#14363e;font:15px/1.4 system-ui,sans-serif;overflow:hidden}button,a{font:inherit;font-weight:700;cursor:pointer;color:inherit;border:0;text-decoration:none;touch-action:manipulation}button{background:#fff9ec;border-radius:15px;padding:12px 17px}button:hover:not(:disabled),a:hover{filter:brightness(1.07)}button:disabled{cursor:default}button:focus-visible,a:focus-visible{outline:3px solid #ffc447}
 #stage,#labels,#view{position:fixed;inset:0;width:100%;height:100%}#view{touch-action:none}#labels{pointer-events:none;overflow:hidden}.pin{pointer-events:auto;position:absolute;transform:translate(-50%,-100%);background:#fff9e9;color:#19343c;border:2px solid white;border-radius:18px;padding:6px 13px;box-shadow:0 4px 12px #22122238;white-space:nowrap;font-size:14px}.pin:after{content:"";position:absolute;bottom:-7px;left:calc(50% - 6px);border:6px solid transparent;border-top-color:#fff9e9;border-bottom:0}.pin.done{color:#087359}.pin i{font-style:normal;color:#ce4629;margin-right:5px}
@@ -7,11 +7,34 @@ header,footer{position:fixed;display:flex;align-items:center;justify-content:spa
 dialog{color:inherit;background:#fffaf0;border:none;border-radius:26px;padding:24px;max-width:min(94vw,530px);width:100%;max-height:92dvh;box-shadow:0 25px 80px #10143540}dialog::backdrop{background:#08223577;backdrop-filter:blur(3px)}.row{display:flex;align-items:center;gap:10px;justify-content:space-between}.close{background:#f2eadc;padding:6px 13px;font-size:21px}h2,p{margin:6px 0 12px}.bubble{background:#dff2e9;border-radius:4px 19px 19px;padding:16px;margin:12px 0}h3{font-size:25px;margin:0 0 4px}.bubble button{padding:6px 10px;background:#fff}.answer,.place{display:block;background:white;border:1px solid #e5dfd4;margin:8px 0;width:100%;text-align:left;padding:11px 14px;box-shadow:0 3px #e5dfd4}.answer b{font-size:19px}.answer small,.place small{font-weight:500;color:#45616b;font-size:14px}.yes{background:#ccefd9;border-color:#62b081}.no{background:#ffe1da;border-color:#de7961}#reply{margin-top:14px}#reply p{font-weight:600}.sub{color:#516b6c}.face{border-radius:15px;background:#ffd97a;font:26px serif;padding:9px 12px}#loading{position:fixed;inset:40% 0 auto;text-align:center;color:white;font-size:21px;pointer-events:none}#stage.flat{background:linear-gradient(20deg,#367775,#163446)}.flat #labels{display:grid;grid-template-columns:1fr 1fr;gap:16px;inset:22% 6% auto;width:88%;height:auto}.flat .pin{position:relative;transform:none;padding:18px 6px}.flat .pin:after{display:none}#zoom{display:flex;gap:5px}#zoom button{font-size:22px;padding:6px 14px}
 @media(max-width:720px){header,footer{left:10px;right:10px;gap:6px}header{top:12px}.brand{padding:9px;gap:6px}.brand b{font-size:14px}.brand small{font-size:10px}.seal{font-size:20px;padding:4px 7px}.tools{gap:5px}.tools>*{padding:9px;font-size:13px}.tools .xp{display:none}#task{padding:10px 12px;max-width:56vw}#task b{font-size:14px}#task p{font-size:11px}#task small{font-size:10px}.pin{font-size:12px;padding:5px 9px}#pad{grid-template-columns:repeat(3,39px)}#pad button{height:40px}#zoom{position:fixed;right:10px;top:83px}dialog{padding:17px}h3{font-size:22px}.answer{padding:9px 12px}.bubble{padding:12px}}
 @media(max-height:500px){header{top:5px}footer{bottom:6px}#task p,.brand small,#task small{display:none}#pad{grid-template-columns:repeat(3,33px)}#pad button{height:32px}.glass{padding:8px 12px}.flat #labels{gap:6px}.flat .pin{padding:6px}}
+#view{cursor:grab}#view:active{cursor:grabbing}
+#zoom{background:#10353ee8;padding:6px;border-radius:19px;gap:4px}
+#zoom button{background:transparent;color:white;font-size:22px;padding:5px 12px}
+#zoom button:hover{background:#ffffff24}#zoom #reset{font-size:13px;color:#ffdc8b}
+#task{max-width:315px;cursor:pointer}#task p{font-size:12px}
+.personTag{pointer-events:auto;position:absolute;white-space:nowrap;padding:5px 9px;background:#164451ee;color:white;font-size:12px;transform:translate(-50%,-100%);box-shadow:0 2px 4px #12223242}
+.personTag span{color:#ffde86;letter-spacing:1px}
+#coins{color:#92520e;margin-left:6px}
+.product{display:flex;align-items:center;gap:14px;background:#f4ead4;border-radius:15px;padding:12px;margin:12px 0}.product span{font-size:31px}
+.indoors dialog{margin:auto 3vw auto auto;width:min(42vw,476px);max-height:91dvh}
+.indoors dialog::backdrop{background:transparent;backdrop-filter:none}
+.indoors header,.indoors footer,.indoors #labels{visibility:hidden!important}
+.indoors #labels button{display:none}
+#walkers{display:none}
+.place{box-shadow:0 2px #ebdfc8}
+#bag{background:#fff7da}
+@media(max-width:800px){.indoors dialog{margin:auto auto 0;width:100%;max-width:100%;max-height:59dvh;border-radius:24px 24px 0 0}.indoors h2{font-size:19px}.indoors .bubble{margin:8px 0;padding:10px}.indoors h3{font-size:21px}.indoors .answer{margin:5px 0;padding:7px 12px}
+#zoom{position:fixed;right:10px;top:80px}#zoom button{padding:3px 9px;font-size:19px}
+.tools .xp,.seal{display:none}.tools button,.tools .glass{font-size:12px;padding:8px}.brand b{font-size:12px}
+#task{max-width:54vw}.personTag{font-size:11px}.pin{font-size:11px;padding:5px 8px}
+}
+@media(max-width:410px){.brand b{font-size:11px}.tools .glass{padding:6px}.tools button{padding:8px 6px}.brand{padding:8px}.tools{gap:3px}}
+.flat #labels{inset:18% 6% 23%;overflow:auto;gap:10px;height:59%}.flat .pin{padding:9px}
 </style></head><body>
-<div id="stage"><canvas id="view" aria-label="Phố đèn lồng, dùng phím mũi tên để đi bộ"></canvas><div id="labels"></div></div>
+<div id="stage"><canvas id="view" aria-label="Thành phố đèn lồng, dùng phím mũi tên để đi bộ"></canvas><div id="labels"></div></div>
 <div id="loading">Đang mở cổng phố…</div>
-<header><a class="brand glass" href="./#home" aria-label="Về Chinese Master"><span class="seal">灯</span><span><b>Phố đèn lồng</b><small>← Chinese Master</small></span></a><div class="tools"><div class="glass"><b id="score"></b><span class="xp" id="xp"></span></div><button class="gold" id="map">Bản đồ</button></div></header>
-<footer><div class="glass" id="task"></div><div id="zoom"><button aria-label="Thu nhỏ" id="minus">−</button><button aria-label="Phóng to" id="plus">+</button></div><div id="pad"><button data-k="ArrowUp">↑</button><button data-k="ArrowLeft">←</button><button data-k="ArrowDown">↓</button><button data-k="ArrowRight">→</button></div></footer>
+<header><a class="brand glass" href="./#home" aria-label="Về Chinese Master"><span class="seal">灯</span><span><b>Thành phố đèn lồng</b><small>← Chinese Master</small></span></a><div class="tools"><div class="glass"><b id="score"></b><span class="xp" id="xp"></span></div><button id="bag">Túi <span id="coins"></span></button><button class="gold" id="map">Bản đồ</button></div></header>
+<footer><div class="glass" id="task"></div><div id="zoom"><button id="ccw" aria-label="Xoay trái">↶</button><button id="cw" aria-label="Xoay phải">↷</button><button id="reset">Đặt lại</button><button aria-label="Thu nhỏ" id="minus">−</button><button aria-label="Phóng to" id="plus">+</button></div><div id="pad"><button data-k="ArrowUp">↑</button><button data-k="ArrowLeft">←</button><button data-k="ArrowDown">↓</button><button data-k="ArrowRight">→</button></div></footer>
 <dialog id="box" aria-label="Hội thoại và địa điểm"></dialog>
 <script>
 const $=id=>document.getElementById(id),box=$('box'),places=[
@@ -34,25 +57,86 @@ const $=id=>document.getElementById(id),box=$('box'),places=[
 ['你吃辣吗？','Nǐ chī là ma?','Bạn ăn cay được không?','Nhờ quán đừng cho ớt','请别放辣椒。','Qǐng bié fàng làjiāo.','Xin đừng cho ớt.','多放点儿辣椒。','我很喜欢吃辣。','请别 + động từ là cách lịch sự để nhờ ai đừng làm gì.'],
 ['还要加什么？','Hái yào jiā shénme?','Bạn muốn thêm gì nữa?','Thêm một quả trứng','请加一个鸡蛋。','Qǐng jiā yí ge jīdàn.','Cho mình thêm một quả trứng.','不用了，谢谢。','请加点儿牛肉。','加 là thêm, 鸡蛋 là trứng gà.']]]
 ];
+const goods=[
+['绿茶','Trà xanh','🍵',8],['词典','Từ điển','📕',18],['面包','Bánh mì','🥖',6],['玫瑰','Hoa hồng','🌹',9],['船票','Vé thuyền','🎫',12],['牛肉面','Mì bò','🍜',15],
+['苹果','Táo','🍎',5],['咖啡','Cà phê','☕',12],['帽子','Mũ','🧢',16],['冰淇淋','Kem','🍦',7],['灯笼','Đèn lồng','🏮',18],['明信片','Bưu thiếp','💌',4]];
+const market=[
+['果','Sạp trái cây','Chị Mai',-16,-7,0x93b93d,'你想买什么水果？','Nǐ xiǎng mǎi shénme shuǐguǒ?','Bạn muốn mua trái cây gì?','Hỏi mua táo','我想买苹果。','Wǒ xiǎng mǎi píngguǒ.','Mình muốn mua táo.','我想买香蕉。','我想买西瓜。','苹果 là táo, 香蕉 là chuối.'],
+['咖','Cà phê Mây','A Kiệt',16,-7,0x865b44,'咖啡要加糖吗？','Kāfēi yào jiā táng ma?','Cà phê có thêm đường không?','Gọi cà phê không đường','不要糖，谢谢。','Bú yào táng, xièxie.','Không đường, cảm ơn.','多加点糖。','我要茶。','不要糖 có nghĩa là không lấy đường.'],
+['帽','Tiệm mũ','Tiểu Mạn',-16,5,0x4359ac,'你想试哪顶帽子？','Nǐ xiǎng shì nǎ dǐng màozi?','Bạn muốn thử chiếc mũ nào?','Thử mũ xanh lam','我想试蓝色的。','Wǒ xiǎng shì lánsè de.','Mình muốn thử chiếc màu xanh lam.','我要白色的。','我喜欢红色。','顶 là lượng từ cho mũ. 蓝色 là màu xanh lam.'],
+['冰','Kem Bờ Sông','A Tuyết',16,5,0xc66092,'你喜欢什么口味？','Nǐ xǐhuan shénme kǒuwèi?','Bạn thích vị gì?','Chọn vị dâu tây','我要草莓味的。','Wǒ yào cǎoméi wèi de.','Mình lấy vị dâu tây.','我要芒果味的。','我要巧克力味的。','草莓 là dâu tây. Thêm 味 để nói về hương vị.'],
+['灯','Xưởng đèn','Bác Ngô',-8,-19,0xd84135,'你要大的还是小的？','Nǐ yào dà de háishi xiǎo de?','Bạn muốn cái lớn hay cái nhỏ?','Chọn đèn nhỏ','小的就好。','Xiǎo de jiù hǎo.','Cái nhỏ là được rồi.','我要大的。','都不要。','小的 chỉ chiếc nhỏ hơn, 就好 là được rồi.'],
+['邮','Bưu điện','Chị An',8,-19,0x24846d,'你要寄到哪里？','Nǐ yào jì dào nǎlǐ?','Bạn muốn gửi đi đâu?','Gửi về Việt Nam','我要寄到越南。','Wǒ yào jì dào Yuènán.','Mình muốn gửi về Việt Nam.','我要寄到北京。','我从越南来。','寄到 + nơi nhận. 越南 là Việt Nam.']
+];
+const prices=['八','十八','六','九','十二','十五','五','十二','十六','七','十八','四'];
+market.forEach((m,k)=>places.push([...m.slice(0,6),[m.slice(6),['还需要别的吗？','Hái xūyào bié de ma?','Bạn cần gì khác nữa không?','Hỏi giá trước khi trả tiền','这个多少钱？','Zhège duōshao qián?','Món này bao nhiêu tiền?','我明天来。','我在这里。','多少钱 dùng để hỏi giá.']]]));
+const locals=[
+['Khả Vy','Sinh viên','你好！你叫什么名字？','Nǐ hǎo! Nǐ jiào shénme míngzi?','Chào bạn! Bạn tên gì?','我叫小玉。','Wǒ jiào Xiǎoyù.','Mình tên Tiểu Ngọc.','很高兴认识你！','Rất vui được làm quen!','我可以叫你小玉吗？','Mình gọi bạn là Tiểu Ngọc nhé?'],
+['A Hạo','Hướng dẫn viên','你第一次来这里吗？','Nǐ dì yī cì lái zhèlǐ ma?','Bạn đến đây lần đầu à?','对，第一次。','Duì, dì yī cì.','Đúng rồi, lần đầu.','欢迎你！北边有座宝塔。','Chào mừng bạn! Phía bắc có một tòa tháp.','你去过北边的宝塔吗？','Bạn đã đến tòa tháp phía bắc chưa?'],
+['Dì Phương','Người dân ven sông','你要去哪里？','Nǐ yào qù nǎlǐ?','Bạn định đi đâu?','我想去花店。','Wǒ xiǎng qù huādiàn.','Mình muốn đến tiệm hoa.','花店在河的南边。','Tiệm hoa ở phía nam con sông.','河边很适合散步。','Bờ sông rất thích hợp để đi dạo.'],
+['Tiểu Du','Nhiếp ảnh gia','能帮我拍张照吗？','Néng bāng wǒ pāi zhāng zhào ma?','Bạn chụp giúp mình một tấm ảnh được không?','当然可以！','Dāngrán kěyǐ!','Tất nhiên rồi!','谢谢！我站在桥边吧。','Cảm ơn! Mình đứng cạnh cầu nhé.','没关系，我再问问别人。','Không sao, mình sẽ hỏi người khác.'],
+['Thành Vũ','Đầu bếp','你吃饭了吗？','Nǐ chī fàn le ma?','Bạn ăn cơm chưa?','还没，你有推荐吗？','Hái méi, nǐ yǒu tuījiàn ma?','Chưa, bạn có gợi ý gì không?','去尝尝牛肉面吧！','Đi thử mì bò đi!','那就去喝杯茶吧！','Vậy đi uống trà nhé!'],
+['Mộc Lan','Họa sĩ','你喜欢这座城市吗？','Nǐ xǐhuan zhè zuò chéngshì ma?','Bạn thích thành phố này không?','喜欢，特别是小桥。','Xǐhuan, tèbié shì xiǎoqiáo.','Mình thích, nhất là những cây cầu nhỏ.','我也喜欢画这些桥。','Mình cũng thích vẽ những cây cầu này.','慢慢逛吧！','Cứ thong thả đi dạo nhé!'],
+['A Lạc','Nhạc công','你喜欢听音乐吗？','Nǐ xǐhuan tīng yīnyuè ma?','Bạn thích nghe nhạc không?','我喜欢听中文歌。','Wǒ xǐhuan tīng Zhōngwén gē.','Mình thích nghe nhạc tiếng Trung.','我也喜欢！','Mình cũng thích!','那你喜欢做什么？','Vậy bạn thích làm gì?'],
+['Bối Bối','Khách du lịch','这里有书店吗？','Zhèlǐ yǒu shūdiàn ma?','Ở đây có hiệu sách không?','有，在茶馆旁边。','Yǒu, zài cháguǎn pángbiān.','Có, ngay cạnh quán trà.','谢谢你指路！','Cảm ơn bạn đã chỉ đường!','我去看看地图。','Để mình xem bản đồ.']
+];
+const second=['我叫小林。','不是，我来过。','我想散步。','抱歉，我现在没空。','已经吃过了。','我还没逛完。','我更喜欢看书。','对不起，我不知道。'];
+const otherVi=['Mình tên Tiểu Lâm.','Không, mình từng đến rồi.','Mình muốn đi dạo.','Xin lỗi, bây giờ mình không rảnh.','Mình ăn rồi.','Mình chưa đi xem hết.','Mình thích đọc sách hơn.','Xin lỗi, mình không biết.'];
+let inside=-1,closest=-1,changeScene=()=>{},pedestrians=[],promptId='',activeSpeaker=-1;
+function wallet(){return data.coins??40}
+function storeCity(){try{if(!memoryOnly)localStorage.setItem('cm-v5',JSON.stringify(data))}catch{memoryOnly=true}$('coins').textContent='● '+wallet()}
+function leaveRoom(){inside=-1;changeScene(-1);document.body.classList.remove('indoors');activeSpeaker=-1}
+function enter(i){
+ if(!flat){inside=i;changeScene(i);document.body.classList.add('indoors')}
+ const p=places[i],g=goods[i];
+ show(`<div class="row"><div><small>CHỦ TIỆM · ${p[2]}</small><h2>${p[1]}</h2></div>${closeBtn}</div>
+ <div class="bubble"><h3>欢迎光临！</h3>Huānyíng guānglín!<br>Chào mừng bạn ghé tiệm!</div>
+ <div class="product"><span>${g[2]}</span><div><b>${g[0]} · ${g[1]}</b><small>Giá ${g[3]} xu · Bạn có ${wallet()} xu</small></div></div>
+ <button class="place" id="practiceShop">Hội thoại với ${p[2]} →<small>${complete(i)?'Đã nhận dấu · Luyện lại':p[6][0][3]}</small></button>
+ <button id="order" class="gold">Hỏi giá & mua</button> <button id="exitRoom">Ra phố</button>`);
+ $('practiceShop').onclick=()=>talk(i);$('order').onclick=()=>order(i);$('exitRoom').onclick=()=>box.close();speak('欢迎光临！')
+}
+function order(i){
+ const [cn,vi,icon,price]=goods[i],quote=prices[i]+'块钱。';
+ show(`<div class="row"><h2>${icon} ${vi}</h2>${closeBtn}</div><p>Bạn hỏi · 这个多少钱？</p><div class="bubble"><small>${places[i][2]}</small><h3>${quote}</h3>${price} xu ảo · Ví còn ${wallet()} xu<br><button id="listenPrice">▶ Nghe giá</button></div>
+ <div id="receipt">${wallet()>=price?'<button class="gold" id="pay">我要这个 · Mua với '+price+' xu</button>':'<p>Hãy trò chuyện với người đi đường hoặc làm bài tại tiệm để kiếm xu.</p>'}</div><button class="place" id="backShop">← Về quầy</button>`);
+ $('listenPrice').onclick=()=>speak(quote);speak(quote);$('backShop').onclick=()=>enter(i);
+ if($('pay'))$('pay').onclick=()=>{if(!memoryOnly)read();if(wallet()<price)return order(i);data.coins=wallet()-price;data.bag??={};data.bag[i]=(data.bag[i]||0)+1;storeCity();$('receipt').innerHTML='<b>✓ Đã thêm '+vi.toLowerCase()+' vào túi · Còn '+wallet()+' xu</b><p>谢谢光临！ Cảm ơn bạn đã ghé!</p>';speak('谢谢光临！')}
+}
+function bag(){
+ show(`<div class="row"><h2>Túi đồ</h2>${closeBtn}</div><p>● ${wallet()} xu ảo · ${Object.values(data.bag||{}).reduce((a,b)=>a+b,0)} món</p>${goods.map((g,i)=>data.bag?.[i]?`<div class="product"><span>${g[2]}</span><b>${g[0]} · ${g[1]} × ${data.bag[i]}</b></div>`:'').join('')||'<p>Ghé một tiệm và chọn “Hỏi giá & mua” để mua món đầu tiên.</p>'}<p>Bạn bắt đầu với 40 xu. Mỗi câu đúng lần đầu tại tiệm được 5 xu. Mỗi cuộc trò chuyện ngoài phố được 3 xu.</p><small>Xu chỉ dùng trong trò chơi. Dữ liệu được lưu trên trình duyệt này.</small>`)
+}
+function chat(i){
+ activeSpeaker=i;const l=locals[i];
+ show(`<div class="row"><div><small>GẶP GỠ · ${l[1]}</small><h2>${l[0]}</h2></div>${closeBtn}</div><div class="bubble"><h3>${l[2]}</h3>${l[3]}<br>${l[4]}<br><button id="again">▶ Nghe lại</button></div><div id="conversation">${[l[5],second[i]].map((a,j)=>`<button class="answer"><b>${a}</b><small>${j?otherVi[i]:l[7]}</small></button>`).join('')}</div>`);
+ $('again').onclick=()=>speak(l[2]);speak(l[2]);box.querySelectorAll('.answer').forEach((b,j)=>b.onclick=()=>{
+ if(!memoryOnly)read();data.coins=wallet()+3;data.met??={};data.met[i]=true;storeCity();
+ const line=l[j?10:8];$('conversation').innerHTML=`<p>${j?second[i]:l[5]}</p><div class="bubble"><h3>${line}</h3>${l[j?11:9]}<br><button id="hearLine">▶ Nghe lại</button></div><button class="gold" id="bye">Tạm biệt · +3 xu</button>`;
+ $('hearLine').onclick=()=>speak(line);$('bye').onclick=()=>box.close();speak(line)
+ })
+}
+
 let data={},memoryOnly=false;
 function read(){try{data=JSON.parse(localStorage.getItem('cm-v5')||'{}')||{}}catch{memoryOnly=true}data.town??={}}
-read();
+read();$('bag').onclick=bag;$('coins').textContent='● '+wallet();
 let keys=new Set(),target=null,teleport=null,near=-1,flat=false,muted=false;
 const complete=i=>!!data.town[i+'-0']&&!!data.town[i+'-1'];
 function award(i,j){
  if(!memoryOnly)read();const k=i+'-'+j;if(data.town[k])return false;
- data.town[k]=true;data.xp=(data.xp||0)+10;data.days??={};const d=new Date().toLocaleDateString('en-CA');data.days[d]=(data.days[d]||0)+1;
+ data.coins=wallet()+5;storeCity();data.town[k]=true;data.xp=(data.xp||0)+10;data.days??={};const d=new Date().toLocaleDateString('en-CA');data.days[d]=(data.days[d]||0)+1;
  try{if(!memoryOnly)localStorage.setItem('cm-v5',JSON.stringify(data))}catch{memoryOnly=true}refresh();return true
 }
 function refresh(){
  const count=places.filter((p,i)=>complete(i)).length;
- $('score').textContent='✦ '+count+'/6';$('xp').textContent='　'+(data.xp||0)+' XP';
+ $('score').textContent='✦ '+count+'/'+places.length;$('xp').textContent='　'+(data.xp||0)+' XP';
  places.forEach((p,i)=>{const b=$('pin'+i);b.classList.toggle('done',complete(i));b.innerHTML='<i>'+(complete(i)?'✓':p[0])+'</i>'+p[1]});
  task()
 }
 function task(){
  const next=places.findIndex((p,i)=>!complete(i));
- $('task').innerHTML='<small>'+(flat?'BẢN ĐỒ 2D':near>=0?'NHẤN E ĐỂ TRÒ CHUYỆN':target?'ĐANG DI CHUYỂN':'HÀNH TRÌNH HÔM NAY')+'</small><b>'+(near>=0?places[near][2]+' · '+places[near][1]:target?target.name:next<0?'Đã đủ 6 con dấu!':'Ghé '+places[next][1].toLowerCase())+'</b><p>'+(flat?'Chọn địa điểm để luyện hội thoại.':near>=0?'Chạm vào tên địa điểm để bắt đầu.':'Chạm tên tiệm hoặc đi bằng WASD / phím mũi tên.')+'</p>';
+ const n=near>=0?places[near]:null,passer=closest>=0?locals[closest]:null;
+ $('task').innerHTML='<small>'+(flat?'BẢN ĐỒ':target?'ĐANG ĐI ĐẾN':n?'E · VÀO TIỆM':passer?'E · BẮT CHUYỆN':'DẠO PHỐ')+'</small><b>'+(target?target.name:n?n[1]+' · '+n[2]:passer?passer[0]+' · '+passer[1]:next<0?'Đã đủ 12 dấu!':'Ghé '+places[next][1].toLowerCase())+'</b><p>'+(flat?'Chạm vào địa điểm để vào tiệm.':'Kéo để xoay · WASD để đi · Chạm người để nói chuyện')+'</p>';
+ $('task').onclick=()=>{if(n)enter(near);else if(passer)chat(closest);else mapPage()}
 }
 function speak(s){
  if(muted)return;
@@ -66,15 +150,15 @@ function show(html){
  keys.clear();target=null;box.innerHTML=html;box.scrollTop=0;if(!box.open)box.showModal();
  $('close').onclick=()=>box.close()
 }
-box.onclose=()=>{window.speechSynthesis?.cancel();task()};
+box.onclose=()=>{leaveRoom();window.speechSynthesis?.cancel();task()};
 const closeBtn='<button class="close" aria-label="Đóng" id="close">×</button>';
-function mapPage(){
- show('<div class="row"><h2>Sổ hành trình</h2>'+closeBtn+'</div><p>Chọn một nơi để đến ngay. Hoàn thành hai lượt đối thoại để nhận dấu. Mỗi câu đúng lần đầu được 10 XP.</p>'+places.map((p,i)=>'<button class="place" data-go="'+i+'">'+p[0]+'　'+p[1]+'　'+(complete(i)?'✓':data.town[i+'-0']?'1/2':'0/2')+'<small>'+p[2]+' · '+p[6][0][3]+'</small></button>').join('')+'<a href="./#home">← Về Chinese Master</a>');
- box.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const i=+b.dataset.go;if(teleport)teleport(i);talk(i)})
+function mapPage(){leaveRoom();
+ show('<div class="row"><h2>Bản đồ thành phố</h2>'+closeBtn+'</div><p>Chạm để vào tiệm ngay. Gặp người đi bộ ngoài phố để trò chuyện và kiếm xu.</p>'+places.map((p,i)=>'<button class="place" data-go="'+i+'">'+p[0]+'　'+p[1]+'　'+(complete(i)?'✓':data.town[i+'-0']?'1/2':'0/2')+'<small>'+p[2]+' · '+p[6][0][3]+'</small></button>').join('')+'<a href="./#home">← Về Chinese Master</a>');
+ box.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const i=+b.dataset.go;if(teleport)teleport(i);enter(i)})
 }
 $('map').onclick=mapPage;
 function go(i){
- const p=places[i];if(flat||near===i)return talk(i);
+ const p=places[i];if(flat||near===i)return enter(i);
  target={x:p[3],z:p[4]+3.15,i,name:p[1],at:performance.now()};task()
 }
 function talk(i,j=data.town[i+'-0']&&!complete(i)?1:0){
@@ -88,8 +172,8 @@ function talk(i,j=data.town[i+'-0']&&!complete(i)?1:0){
  const answer=options[+b.dataset.opt],ok=answer===q[4];b.classList.add(ok?'yes':'no');b.disabled=true;
  if(!ok){$('reply').innerHTML='<p>Chưa đúng. '+q[9]+'</p>'; $('help').hidden=false;return}
  box.querySelectorAll('.answer').forEach(x=>x.disabled=true);const earned=award(i,j);speak(q[4]);
- $('reply').innerHTML=`<b>✓ Chính xác! ${earned?'+10 XP':''}</b><p>${q[5]}<br>${q[6]}</p><p class="sub">${q[9]}</p>${memoryOnly?'<p>Trình duyệt chưa lưu được điểm.</p>':''}<button class="primary" id="next">${j===0?'Tiếp tục →':places.every((_,k)=>complete(k))?'Đã đủ 6 dấu · Xem sổ':'✓ Nhận dấu · Chọn điểm đến'}</button> <button id="repeat">▶ Nghe đáp án</button>`;
- $('next').onclick=()=>j===0?talk(i,1):mapPage();$('repeat').onclick=()=>speak(q[4]);$('next').scrollIntoView({block:'nearest'})
+ $('reply').innerHTML=`<b>✓ Chính xác! ${earned?'+10 XP · 5 xu':''}</b><p>${q[5]}<br>${q[6]}</p><p class="sub">${q[9]}</p>${memoryOnly?'<p>Trình duyệt chưa lưu được điểm.</p>':''}<button class="primary" id="next">${j===0?'Tiếp tục →':places.every((_,k)=>complete(k))?'Đã đủ 12 dấu · Về quầy':'✓ Nhận dấu · Trở về quầy'}</button> <button id="repeat">▶ Nghe đáp án</button>`;
+ $('next').onclick=()=>j===0?talk(i,1):enter(i);$('repeat').onclick=()=>speak(q[4]);$('next').scrollIntoView({block:'nearest'})
  })
 }
 places.forEach((p,i)=>{const b=document.createElement('button');b.id='pin'+i;b.className='pin';b.onclick=()=>go(i);$('labels').append(b)});refresh();
@@ -121,10 +205,10 @@ function cpuRenderer(T){
  scene.updateMatrixWorld();vp.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);
  pixels.fill(0xffadcffa);depth.fill(2);
  const signs=[];
- scene.traverse(m=>{
+ scene.traverseVisible(m=>{
  if(!m.isMesh)return;
  const g=m.geometry;
- if(m.material.map){signs.push(m);return}
+ if(m.material.map){if(m.getWorldDirection(new T.Vector3()).dot(cam.position)>0)signs.push(m);return}
  mat.multiplyMatrices(vp,m.matrixWorld);const f=mat.elements;
  if(Math.abs(f[12])>1+Math.abs(f[0])+Math.abs(f[4])+Math.abs(f[8])||Math.abs(f[13])>1+Math.abs(f[1])+Math.abs(f[5])+Math.abs(f[9]))return;
  if(!layouts.has(g)){
@@ -176,7 +260,7 @@ function createTown(){
  }
  const block=(g,...a)=>mesh(g,'box',...a),ball=(g,...a)=>mesh(g,'ball',...a),tube=(g,...a)=>mesh(g,'tube',...a);
  let seed=17;const rand=()=>((seed=seed*16807%2147483647)/2147483647);
- const lamps=[],people=[],waves=[],gates=[];
+ const lamps=[],people=[],waves=[],gates=[],shops=[];
  function lantern(g,x,y,z,size=1){
  const l=group(g,x,y,z);l.scale.setScalar(size);tube(l,0,-.23,0,.045,.46,.045,wood);ball(l,0,-.62,0,.61,.76,.61,0xff4220);
  for(const j of [-1,1])tube(l,0,-.62+j*.34,0,.32,.1,.32,gold);
@@ -193,15 +277,18 @@ function createTown(){
  const tex=new T.CanvasTexture(c);tex.colorSpace=T.SRGBColorSpace;const plane=new T.Mesh(new T.PlaneGeometry(1.05,1.05),new T.MeshBasicMaterial({map:tex}));g.add(plane);plane.position.set(x,y,z)
  }
  function roof(g,y,w,d,c){
- mesh(g,'leaf',0,y+.56,0,w,1.18,d,c);
- block(g,0,y-.03,0,w+.08,.16,d+.08,wood);
+ for(let j=0;j<6;j++){
+ const a=1-j*.126;block(g,0,y+.13+j*.18,0,w*a,.22,d*a,c);
+ }
+ for(let j=-3;j<=3;j++)for(let b of [-1,1]){const r=block(g,j*w*.096,y+.62,b*d*.33,.064,.064,d*.47,0x617c80);r.rotation.x=b*.57}
+ block(g,0,y-.10,0,w+.08,.16,d+.08,wood);
  block(g,0,y+1.16,0,w*.28,.16,d*.18,c);
  for(const a of [-1,1])for(const b of [-1,1]){
  const edge=block(g,a*(w/2-.18),y+.12,b*(d/2-.14),.85,.19,.3,c);edge.rotation.z=a*.36;
  ball(g,a*(w/2+.15),y+.28,b*(d/2-.14),.22,.26,.22,gold)
  }}
  function building(p,i){
- const g=group(scene,p[3],0,p[4]),c=p[5],top=i===1||i===4;
+ const g=group(scene,p[3],0,p[4]),c=p[5],top=i===1||i===4||i===7||i===10;shops.push(g);
  block(g,0,.18,0,5.6,.36,3.8,0x996c5f);block(g,0,1.55,0,5.15,2.64,3.38,cream);
  for(const x of [-2.48,-.74,.74,2.48])tube(g,x,1.64,1.8,.2,2.95,.2,wood);
  block(g,0,1.35,1.72,1.36,2.22,.13,wood);
@@ -213,12 +300,12 @@ function createTown(){
  }
  block(g,0,2.6,1.94,5.6,.36,.25,c);
  for(let j=-4;j<=4;j++)block(g,j*.54,2.34,2.05,.51,.34,.09,c);
- roof(g,2.92,6.05,4.28,top?ink:tiles);sign(g,p[0],0,2.89,2.23);
+ roof(g,2.92,6.05,4.28,[0x20596a,0x303659,0xb55130,0x864559,0x234969,0x28716a][i%6]);sign(g,p[0],0,2.89,2.23);
  if(top){block(g,0,4.23,0,3.48,1.55,2.38,cream);for(let j=-2;j<=2;j++)block(g,j*.68,4.41,1.22,.42,.65,.09,wood);roof(g,4.96,4.48,3.27,tiles)}
  for(let j=0;j<2;j++){
  const x=(j?1:-1)*1.91;block(g,x,.5,2.38,1.1,.7,.62,wood);
  for(let k=0;k<4;k++){
- const tint=[0x62aca7,0xb3422e,0xffb853,0xfa6980,0x5784ac,0xf6d294][i];
+ const tint=[0x62aca7,0xb3422e,0xffb853,0xfa6980,0x5784ac,0xf6d294][i%6];
  if(i===1)block(g,x-.35+k*.22,1.08,2.38,.16,.42+rand()*.2,.35,k%2?tint:tiles);
  else ball(g,x-.32+k*.21,.97+rand()*.09,2.38,.35,i===3?.63:.28,.36,tint)
  }}
@@ -240,67 +327,221 @@ function createTown(){
  }
  block(scene,0,-.73,0,100,.45,100,0x399aab,false);
  for(const z of [-8.3,8.3]){
- block(scene,0,-.41,z,36,.78,13.3,0xa98a71);
- block(scene,0,-.035,z,36,.08,13.1,0xe5c7a8,false);
+ block(scene,0,-.41,z,50,.78,13.3,0xa98a71);
+ block(scene,0,-.035,z,50,.08,13.1,0xe5c7a8,false);
  for(let k=-11;k<=11;k++)for(let j=0;j<7;j++){
  const zz=Math.sign(z)*(2.56+j*1.81);block(scene,k*1.58+(j%2)*.65,.012,zz,1.54,.025,1.77,rand()>.5?0xf0d6b7:0xead1b5,false)
  }}
- for(const x of [-8,0,8]){
+ for(const x of [-16,-8,0,8,16]){
  for(let j=-6;j<=6;j++)block(scene,x,.055+.23*(1-(j/6)**2),j*.31,3.16,.13,.295,0xb4774f);
  for(const a of [-1,1]){
  block(scene,x+a*1.54,.77,0,.13,.14,4.2,red);
  for(let j=-2;j<=2;j++){block(scene,x+a*1.54,.45,j,.14,.88,.15,red);ball(scene,x+a*1.54,.94,j,.22,.22,.22,gold)}
  }}
- for(let k=0;k<84;k++)waves.push(block(scene,rand()*32-16,-.485,rand()*2.86-1.43,.18+rand()*.72,.025,.055,0x8adae2,false));
+ for(let k=0;k<84;k++)waves.push(block(scene,rand()*40-20,-.485,rand()*2.86-1.43,.18+rand()*.72,.025,.055,0x8adae2,false));
  for(let k=0;k<26;k++){const x=(rand()>.5?1:-1)*(2.45+rand()*3.1),z=rand()*2.8-1.4;tube(scene,x,-.45,z,.48,.04,.43,0x448964);if(k%3===0)ball(scene,x,-.33,z,.29,.23,.29,0xff95ac)}
- for(let j=-5;j<=5;j++){tree(j*3,-11.4,.9+rand()*.45,j%3===0?0xf89b98:0x609762);tree(j*3,14,.78,j%2?0x427c63:0xe59755)}
- for(let side of [-1,1])for(let z of [-8,-4,3,8,11])tree(side*13,z,.9+rand()*.35,z===3?0xf98b85:0x508761);
- for(const x of [-4,4])for(const z of [-7])tree(x,z,.83,0xff9caa);
+ for(let j=-6;j<=6;j++){tree(j*3,14,.78,j%2?0x427c63:0xe59755)}
+ for(let side of [-1,1])for(let z of [-8,-4,3,8,11])tree(side*20.5,z,.9+rand()*.35,z===3?0xf98b85:0x508761);
+ 
  for(const z of [-2.4,10.4])for(const x of [-11,11,-5,5]){tube(scene,x,1.66,z,.14,3.32,.14,wood);block(scene,x,3.24,z,1.2,.12,.13,wood);lantern(scene,x+.45,3.21,z,.8)}
- places.forEach((p,i)=>{building(p,i);character(p[3]-.78,p[4]+2.63,p[5]);gates.push(new T.Vector3(p[3],i===1||i===4?6.3:4.44,p[4]+.25))});
+ places.forEach((p,i)=>{building(p,i);gates.push(new T.Vector3(p[3],[1,4,7,10].includes(i)?5.3:3.75,p[4]+.25))});
  const player=character(1,-2.55,0x7962f9,true);
  const ring=new T.Mesh(new T.RingGeometry(.56,.67,40),new T.MeshBasicMaterial({color:0xfff497,side:T.DoubleSide}));ring.rotation.x=-Math.PI/2;scene.add(ring);
  const boat=group(scene,4,-.28,0);block(boat,0,0,0,3.2,.35,1.08,wood);block(boat,0,.23,0,2.6,.15,.93,0xe1b084);for(let j of [-1,1])block(boat,j*1.68,.05,0,.6,.23,1,wood).rotation.z=j*.42;
  for(let x of [-.8,.8])for(let z of [-.42,.42])tube(boat,x,.7,z,.065,1,.065,wood);block(boat,0,1.23,0,2,.16,1.2,tiles);lantern(boat,1,1.25,0,.5);
  
- let zoom=1,span=20,focus=new T.Vector3(0,0,-1.7),pos=player.g.position,route=[],oldTarget=null;
+ // The northern square, outer neighbourhoods and market streets.
+ block(scene,0,-.43,-21,50,.84,15,0x93b891);
+ block(scene,0,-.025,-16,41,.08,11,0xe8c7a0);
+ for(const x of [-16,16])for(const z of [-10,5]){
+ block(scene,x,-.055,z,8,.09,6.5,0xf0d5ae)
+ }
+ for(const z of [-12.2,-3.2,9.4]){
+ block(scene,0,.035,z,40,.04,1.86,0xe8bfa3,false);
+ for(const side of [-1,1])block(scene,0,.062,z+side*.94,40,.03,.08,0xb98469,false)
+ }
+ for(const x of [-12,-4,4,12])for(const z of [-7,5])block(scene,x,.04,z,1.63,.03,7,0xffdfb3,false);
+ for(const x of [-19,-12,-4,4,12,19])for(const z of [-16.7,12.5]){
+ tree(x,z,1.05+rand()*.35,rand()>.44?0xff94a7:0x64ab79);
+ tube(scene,x,.17,z,2.2,.34,2.2,cream);tube(scene,x,.35,z,2,.13,2,0x709c52)
+ }
+ for(const z of [-11,10.8])for(const x of [-14,14,-6,6]){
+ const bench=group(scene,x,0,z);block(bench,0,.47,0,2,.14,.6,wood);block(bench,0,.83,-.29,2,.56,.1,0xb7683b);
+ for(const side of [-1,1])block(bench,side*.78,.26,0,.13,.5,.44,ink)
+ }
+ const tower=group(scene,0,0,-19);
+ for(let k=0;k<4;k++){
+ const w=5.1-k*.87;block(tower,0,1+k*2.45,0,w,1.97,w,0xa53128);
+ for(let a of [-1,1])for(let b of [-1,1]){tube(tower,a*w*.44,1+k*2.45,b*w*.44,.24,2,.24,gold);block(tower,a*w*.19,1+k*2.45,b*w*.501,w*.22,1,.08,0xffc459)}
+ roof(tower,1.96+k*2.45,w+1.1,w+1.1,0x246570)
+ }
+ tube(tower,0,11.4,0,.12,2.1,.12,gold);ball(tower,0,12.5,0,.5,.5,.5,gold);
+ for(let k=-5;k<=5;k++)for(const side of [-1,1]){
+ const x=k*4.6,z=side<0?-25:18,h=3+rand()*6;
+ const row=group(scene,x,0,z);block(row,0,h/2,0,4,h,4,[0xe2a07b,0xffd6a6,0xb0c5bd,0x9badae][Math.abs(k)%4]);
+ for(let a=1;a<h;a+=1.6)for(let b of [-1,1])block(row,b,a,-side*2.02,1,.86,.09,rand()>.5?0xf4b657:0x43566c);
+ roof(row,h,4.4,4.5,tiles);
+ if(Math.abs(k)>0)tree(x,z-side*3.1,.85,0x60986c)
+ }
+ for(const x of [-23,23])for(let z=-19;z<15;z+=5){if(Math.abs(z)<3)continue;const h=3+rand()*5;block(scene,x,h/2,z,4,h,4,0xe3b38f);block(scene,x,h,z,4.4,.28,4.4,tiles);for(let y=1;y<h;y+=1.5)block(scene,x-Math.sign(x)*2.02,y,z,.06,.73,2.9,0x497880)}
+ for(const x of [-16,0,16]){
+ for(const side of [-1,1])tube(scene,x+side*3,2.1,-11,.14,4.2,.14,wood);
+ for(let j=-3;j<=3;j++){const y=3.8+.05*j*j;block(scene,x+j,y,-11,1.05,.045,.045,wood).rotation.z=.1*j;lantern(scene,x+j,y,-11,.74)}
+ }
+ // Distinct walkers follow the riverside, the north square and the three bridges.
+ const routes=[
+ [[-18,-3.1],[18,-3.1]],[[18,9.55],[-18,9.55]],[[-8,-3.4],[-8,2.35],[-4,2.35],[-4,9.5]],
+ [[-18,-12],[17,-12]],[[4,-13],[4,-3.4],[0,-3.4],[0,2.35]],
+ [[12,9.5],[12,2.35],[8,2.35],[8,-3.25]],[[16,-3.35],[16,2.35],[19.35,2.35],[19.35,9]],
+ [[-12,-3.3],[-12,-12],[-16,-12],[-16,-17]]
+ ];
+ const palette=[0xef8973,0x168d99,0x985e94,0x4c77cb,0xf3a737,0x34765d,0xc74f47,0x789e44];
+ function customize(a,i){
+ const g=a.body;
+ if(i%4===0){for(const side of [-1,1])ball(g,side*.47,1.83,0,.48,.5,.46,ink)}
+ if(i%4===1){tube(g,0,1.93,0,1.28,.12,1.28,0xffbe58);tube(g,0,2.07,0,.87,.31,.87,0xe88a31)}
+ if(i%4===2){for(const side of [-1,1])ball(g,side*.19,1.43,.466,.34,.25,.08,ink);block(g,0,1.44,.49,.14,.032,.04,gold)}
+ if(i%4===3){block(g,0,1.96,0,1,.12,.96,0xf7eee7);ball(g,0,2.1,0,.9,.42,.86,0xfffbf0)}
+ tube(g,0,1.04,0,.66,.11,.61,i%2?gold:0xf8ede5)
+ }
+ const shadows=(a,w=.9)=>tube(a,0,.087,0,w,.015,w*.68,0xa87560,false);
+ shadows(player.g,1.1);
+ pedestrians=locals.map((l,i)=>{
+ const a=character(0,0,palette[i]);customize(a,i);a.walker=true;a.g.scale.setScalar(.86+i%3*.045);shadows(a.g);
+ const path=routes[i],pts=path.concat(path.slice(0,-1).reverse());
+ const distances=pts.slice(1).map((p,j)=>Math.hypot(p[0]-pts[j][0],p[1]-pts[j][1])),total=distances.reduce((x,y)=>x+y);
+ const tag=document.createElement('button');tag.className='personTag';tag.innerHTML='<span>•••</span> '+l[0];tag.onclick=()=>chat(i);$('labels').append(tag);
+ return {a,pts,distances,total,d:total*[.28,.2,.25,.2,.39,.73,.48,.96][i],tag}
+ });
+ function stroll(dt){
+ let nearest=-1,dist=2.2;
+ pedestrians.forEach((w,i)=>{
+ const a=w.a;a.stopped=box.open||activeSpeaker===i;
+ if(!a.stopped)w.d=(w.d+dt*(1.14+i%3*.22))%w.total;
+ let d=w.d,k=0;while(k<w.distances.length-1&&d>w.distances[k])d-=w.distances[k++];
+ const from=w.pts[k],to=w.pts[k+1],u=d/w.distances[k],dx=to[0]-from[0],dz=to[1]-from[1];
+ const x=from[0]+u*dx,z=from[1]+u*dz;
+ a.g.position.set(x,Math.abs(z)<2?.12+.23*(1-(z/2)**2):.06,z);
+ a.g.rotation.y=activeSpeaker===i?Math.atan2(pos.x-x,pos.z-z):Math.atan2(dx,dz);
+ const r=Math.hypot(x-pos.x,z-pos.z);if(r<dist){nearest=i;dist=r}
+ });
+ if(closest!==nearest){closest=nearest;task()}
+ }
+ const room=new T.Scene(),roomCam=new T.OrthographicCamera(-5,5,3,-3,.1,100);
+ room.background=new T.Color(0x57342f);room.add(new T.HemisphereLight(0xfffbf2,0xffdeb3,2.4));
+ const keyLight=new T.DirectionalLight(0xffe4b3,2.1);keyLight.position.set(-4,7,5);room.add(keyLight);
+ const shop=group(room),shopKeeper=character(0,0,wood);room.add(shopKeeper.g);
+ let interiorLamps=[],decor=null;
+ function roomView(i){
+ const ratio=innerWidth/innerHeight,tall=innerWidth<800;
+ const h=tall?Math.max(9,5.25/ratio):Math.max(5.3,8/ratio);
+ const cx=tall?0:Math.min(235/innerWidth,.23)*h*ratio,cy=tall?1.7-h*.29:1.62;
+ Object.assign(roomCam,{left:-h*ratio/2,right:h*ratio/2,top:h/2,bottom:-h/2});roomCam.updateProjectionMatrix();
+ roomCam.position.set(cx,cy+2.9,11);roomCam.lookAt(cx,cy,0);roomCam.updateMatrixWorld()
+ }
+ changeScene=i=>{
+ if(i<0)return;
+ roomView(i);
+ if(decor===i)return;decor=i;
+ shop.clear();shopKeeper.g.visible=false;
+ if(room.visitor){room.remove(room.visitor.g);people.splice(people.indexOf(room.visitor),1)}
+ const a=character(0,0,places[i][5]);room.visitor=a;room.add(a.g);customize(a,i);
+ a.g.scale.setScalar(1.39);a.g.position.z=-.55;
+ const c=places[i][5];
+ for(let j=-9;j<=9;j++)block(shop,j*1.25,-.08,0,1.23,.12,16,j%2?0xbf7d54:0xc9895b);
+ block(shop,0,2,-3.1,35,12,.2,0xffdeb2);
+ for(const x of [-7,-4,-1.45,1.45,4,7])block(shop,x,2,-2.96,.18,10,.19,wood);
+ for(let j=-8;j<=8;j++){block(shop,j*.72,4.15,-2.35,.69,1.24,.14,c);block(shop,j*.72,3.66,-2.26,.66,.052,.03,gold)}
+ sign(shop,places[i][0],0,3.48,-2.2,c);
+ const display=(x,y,z,k)=>{
+ if([1,4,11].includes(i)){block(shop,x,y+.22,z,.33,.45,.22,k%2?c:0xe09c43);block(shop,x,y+.27,z+.12,.22,.13,.025,cream)}
+ else if([3,6,9,10].includes(i)){tube(shop,x,y+.13,z,.3,.25,.3,tiles);for(let n=-1;n<=1;n++)ball(shop,x+n*.12,y+.38-.05*Math.abs(n),z,.26,.29,.28,n?c:0xffac47)}
+ else if(i===2||i===8){ball(shop,x,y+.16,z,.51,.31,.38,i===2?0xe29b35:c);tube(shop,x,y+.045,z,.61,.08,.56,cream)}
+ else {tube(shop,x,y+.17,z,.39,.36,.39,k%2?c:cream);tube(shop,x,y+.36,z,.34,.035,.34,0x783a1e)}
+ };
+ for(const side of [-1,1]){
+ const x=side*2.8;block(shop,x,1.65,-2.73,2.56,3.38,.2,0x683e34);
+ for(let j=0;j<4;j++){block(shop,x,.48+j*.77,-2.43,2.52,.1,.6,0xa85b39);for(let k=-1;k<=1;k++)display(x+k*.72,.53+j*.77,-2.41,k+j)}
+ for(const s of [-1,1])block(shop,x+1.26*s,1.67,-2.46,.12,3.38,.66,wood);
+ ball(shop,side*1.65,3.33,-.75,.59,.85,.59,red);tube(shop,side*1.65,3.92,-.75,.045,1.25,.045,gold);tube(shop,side*1.65,2.85,-.75,.1,.33,.1,gold)
+ }
+ block(shop,0,.57,.72,11,1.14,.98,wood);block(shop,0,1.19,.72,11.2,.16,1.27,0xd38a59);
+ block(shop,0,.58,1.23,2.66,1,.07,c);block(shop,0,.58,1.27,2.35,.76,.05,cream);
+ for(let j of [-3,-2,2,3])display(j*.67,1.27,.72,j);
+ block(shop,0,1.29,.75,1.72,.045,.71,tiles);display(0,1.32,.75,1)
+ };
+
+ let zoom=1.1,span=20,focus=new T.Vector3(0,0,-1.7),pos=player.g.position,route=[],oldTarget=null;
  teleport=i=>{const p=places[i];pos.x=p[3];pos.z=p[4]+3.15;target=null;focus.x=pos.x*.6;focus.z=pos.z-2.6};
  function resize(){
- renderer.setSize(innerWidth,innerHeight,false);const ratio=innerWidth/innerHeight;
+ renderer.setSize(innerWidth,innerHeight,false);if(inside>=0)roomView(inside);const ratio=innerWidth/innerHeight;
  span=Math.max(19,Math.min(27,32/ratio))/zoom;
  cam.left=-span*ratio/2;cam.right=-cam.left;cam.top=span/2;cam.bottom=-cam.top;cam.updateProjectionMatrix()
  }
  resize();window.addEventListener('resize',resize);$('plus').onclick=()=>{zoom=Math.min(1.75,zoom+.2);resize()};$('minus').onclick=()=>{zoom=Math.max(.7,zoom-.2);resize()};
+ let yaw=.24,pitch=.77,wanted=yaw,lastDrag=null,dragged=false;
+ function rotate(a){wanted+=a}
+ $('ccw').onclick=()=>rotate(-Math.PI/4);$('cw').onclick=()=>rotate(Math.PI/4);
+ $('reset').onclick=()=>{wanted=Math.round(yaw/(2*Math.PI))*2*Math.PI;pitch=.77;zoom=1;resize()};
+ $('view').onpointerdown=e=>{if(e.button!==0)return;lastDrag={x:e.clientX,y:e.clientY,yaw,pitch};dragged=false;$('view').setPointerCapture(e.pointerId)};
+ $('view').onpointermove=e=>{if(!lastDrag)return;const x=e.clientX-lastDrag.x,y=e.clientY-lastDrag.y;
+ if(Math.hypot(x,y)>5)dragged=true;if(!dragged)return;
+ wanted=yaw=lastDrag.yaw-x*.009;pitch=Math.max(.46,Math.min(1.31,lastDrag.pitch+y*.005))
+ };
+ $('view').onpointerup=$('view').onpointercancel=()=>{lastDrag=null};
+ $('view').onwheel=e=>{e.preventDefault();zoom=Math.min(1.95,Math.max(.68,zoom-Math.sign(e.deltaY)*.09));resize()};
  function drive(k){keys.add(k);target=null}
- window.onkeydown=e=>{if(box.open)return;const k=e.key.length===1?e.key.toLowerCase():e.key;if(['w','a','s','d','ArrowUp','ArrowDown','ArrowRight','ArrowLeft'].includes(k)){e.preventDefault();drive(k)}if(k==='e'&&near>=0)talk(near)};
+ window.onkeydown=e=>{if(box.open)return;const k=e.key.length===1?e.key.toLowerCase():e.key;
+ if(['w','a','s','d','ArrowUp','ArrowDown','ArrowRight','ArrowLeft'].includes(k)){e.preventDefault();drive(k)}
+ if(k==='q'||k==='r')rotate(k==='q'?-.34:.34);
+ if(k==='e'){if(near>=0)enter(near);else if(closest>=0)chat(closest)}};
  window.onkeyup=e=>keys.delete(e.key.length===1?e.key.toLowerCase():e.key);window.onblur=()=>keys.clear();
  document.querySelectorAll('[data-k]').forEach(b=>{b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);drive(b.dataset.k)};b.onlostpointercapture=b.onpointerup=b.onpointercancel=()=>keys.delete(b.dataset.k)});
  const ray=new T.Raycaster(),plane=new T.Plane(new T.Vector3(0,1,0),0);
  $('view').onclick=e=>{
+ if(dragged){dragged=false;return}
  const pt=new T.Vector3();ray.setFromCamera(new T.Vector2(2*e.clientX/innerWidth-1,1-2*e.clientY/innerHeight),cam);
+ const hit=ray.intersectObjects([...pedestrians.map(w=>w.a.g),...shops],true)[0];
+ if(hit){let g=hit.object;while(g.parent&&g.parent!==scene)g=g.parent;
+ const k=pedestrians.findIndex(w=>w.a.g===g);if(k>=0)return chat(k);const n=shops.indexOf(g);if(n>=0)return go(n)}
  if(!ray.ray.intersectPlane(plane,pt))return;
- const idx=places.findIndex(p=>Math.abs(pt.x-p[3])<3&&pt.z>=p[4]-4.6&&pt.z<p[4]+2.9);
- if(idx>=0)return go(idx);
  if(free(pt.x,pt.z)){target={x:pt.x,z:pt.z,name:'Đi dạo',at:performance.now()};task()}
  };
- function free(x,z){return Math.abs(x)<11.85&&z>=-4.4&&z<11.65&&(Math.abs(z)>1.88||Math.abs(x-8*Math.round(x/8))<1.18)&&!places.some(p=>Math.abs(x-p[3])<3&&z>p[4]-2.25&&z<p[4]+2.52)}
+ function free(x,z){
+ return Math.abs(x)<=19.75&&z>=-20.5&&z<=11.7&&(Math.abs(z)>1.88||Math.abs(x-8*Math.round(x/8))<1.18)&&
+ !(Math.abs(x)<3.15&&z<-15.95)&&!places.some(p=>Math.abs(x-p[3])<3&&z>p[4]-2.25&&z<p[4]+2.52)
+ }
  function plan(){
- const tx=target.x,tz=target.z,path=[],push=(x,z)=>path.push({x,z});
- let x=pos.x,z=pos.z;
- if(Math.abs(z)<=1.88){push(x,-2.28);z=-2.28}
- if(z>=2.65&&z<=7.52){push(x,2.35);z=2.35}
- if(z>7.52){x=x<0?-4:4;push(x,z);push(x,2.35);z=2.35}
- if(z>0&&tz<1.95){const b=8*Math.round(tx/8);push(b,2.35);push(b,-2.35)}
- if(z<0&&tz>1.95){const b=8*Math.round(tx/8);push(b,-2.35);push(b,2.35)}
- if(tz>=7.52){const lane=tx<0?-4:4;push(lane,2.35);push(lane,8.65);push(tx,8.65)}
- else if(tz>=2.65)push(tx,2.35);
- else if(Math.abs(tz)<1.95)push(tx,-2.35);
- push(tx,tz);return path
+ const round=x=>Math.round(x*2)/2;
+ function snap(p){
+ let best,dist=Infinity;for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){
+ const x=round(p.x)+a*.5,z=round(p.z)+b*.5,d=Math.hypot(x-p.x,z-p.z);if(d<dist&&free(x,z)){best={x,z};dist=d}
+ }return best}
+ const start=snap(pos),end=snap(target),queue=[start],seen=new Set([start.x+','+start.z]);
+ for(let k=0;k<queue.length;k++){
+ const cur=queue[k];
+ if(cur.x===end.x&&cur.z===end.z){
+ const out=[target];let dx=0,dz=0;
+ for(let q=cur;q.prev;q=q.prev){const a=q.x-q.prev.x,b=q.z-q.prev.z;if(dx!==a||dz!==b)out.unshift(q);dx=a;dz=b}
+ out.unshift(start);return out}
+ for(const [a,b] of [[.5,0],[-.5,0],[0,.5],[0,-.5]]){
+ const x=cur.x+a,z=cur.z+b,id=x+','+z;if(seen.has(id)||!free(x,z))continue;seen.add(id);queue.push({x,z,prev:cur})
+ }
+ }
+ return [start]
  }
  let last=performance.now();const held=(a,b)=>Number(keys.has(a)||keys.has(b));
  function frame(now){
  if(now-last<29&&now!==last){requestAnimationFrame(frame);return}const dt=Math.min(.085,(now-last)/1000),t=now/1000;last=now;
- let dx=held('d','ArrowRight')-held('a','ArrowLeft'),dz=held('s','ArrowDown')-held('w','ArrowUp');
+ if(inside>=0){
+ const a=room.visitor;a.body.position.y=.035*Math.sin(t*2);a.body.rotation.y=.075*Math.sin(t*1.6);
+ a.arms[1].rotation.z=1.55+Math.sin(t*3)*.35;a.arms[0].rotation.z=-.36;
+ renderer.render(room,roomCam);requestAnimationFrame(frame);return
+ }
+ yaw+=(wanted-yaw)*Math.min(1,dt*10);
+ stroll(dt);
+ const hx=held('d','ArrowRight')-held('a','ArrowLeft'),hz=held('s','ArrowDown')-held('w','ArrowUp');
+ let dx=hx*Math.cos(yaw)+hz*Math.sin(yaw),dz=hz*Math.cos(yaw)-hx*Math.sin(yaw);
  if(oldTarget!==target){oldTarget=target;route=target?plan():[]}
  const walking=!!target;
  if(target&&route.length&&!box.open){
@@ -311,7 +552,7 @@ function createTown(){
  if(len>travel){pos.x+=dx*travel/len;pos.z+=dz*travel/len;break}
  travel-=len;pos.x=to.x;pos.z=to.z;route.shift()
  }
- if(!route.length){const id=target.i;target=null;task();if(id!==undefined)talk(id)}
+ if(!route.length){const id=target.i;target=null;task();if(id!==undefined)enter(id)}
  }
  const len=Math.hypot(dx,dz);
  if(!walking&&len&&!box.open){
@@ -323,17 +564,30 @@ function createTown(){
  if(near!==n){near=n;task()}
  pos.y=Math.abs(pos.z)<2?.12+.23*(1-(pos.z/2)**2):.03;
  ring.position.set(pos.x,pos.y+.06,pos.z);ring.scale.setScalar(1+.07*Math.sin(t*3));
- people.forEach((a,k)=>{const moving=a===player&&len>0;
+ people.forEach((a,k)=>{const moving=a.walker?!a.stopped:a===player&&len>0;
  a.body.position.y=moving?.1*Math.abs(Math.sin(t*11)):.034*Math.sin(t*2+k);
  a.legs.forEach((leg,j)=>{leg.rotation.x=moving?(j?1:-1)*Math.sin(t*12)*.65:0;a.arms[j].rotation.x=-leg.rotation.x});
- a.arms[1].rotation.z=(k===near||k<6&&Math.sin(t*1.3+k)>.78)?2.4+.3*Math.cos(t*10):.21;
+ a.arms[1].rotation.z=(a.walker&&(k-1===closest||k-1===activeSpeaker))?2.4+.3*Math.cos(t*10):.21;
  });
  lamps.forEach((a,k)=>a.rotation.z=.09*Math.sin(t*1.7+k));waves.forEach((w,i)=>w.scale.x=.33+.24*Math.sin(t*1.6+i));boat.position.y=-.28+.06*Math.cos(t*2);boat.position.x=4+.43*Math.sin(t*.6);
  const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),wide=span*innerWidth/innerHeight;
- focus.x+=(clamp(pos.x,-Math.max(0,13-wide*.42),Math.max(0,13-wide*.42))-focus.x)*Math.min(1,dt*6);
- focus.z+=((span<16?pos.z-1.3:pos.z*.78-2.6)-focus.z)*Math.min(1,dt*6);
- cam.position.set(focus.x+4,32,focus.z+27);cam.lookAt(focus);cam.updateMatrixWorld();
- gates.forEach((v,i)=>{const q=v.clone().project(cam),b=$('pin'+i);b.style.left=((1+q.x)*50)+'%';b.style.top=((1-q.y)*50)+'%';b.style.visibility=(1-q.y)*innerHeight/2<100?'hidden':'visible'});
+ const smooth=Math.min(1,dt*7);
+ focus.x+=(pos.x-Math.sin(yaw)*1.5-focus.x)*smooth;
+ focus.z+=(pos.z-Math.cos(yaw)*1.5-focus.z)*smooth;
+ cam.position.set(focus.x+41*Math.sin(yaw)*Math.cos(pitch),41*Math.sin(pitch),focus.z+41*Math.cos(yaw)*Math.cos(pitch));cam.lookAt(focus);cam.updateMatrixWorld();
+ const used=[];
+ function label(v,b,mobile,priority){
+ const q=v.clone().project(cam),x=(1+q.x)*innerWidth/2,y=(1-q.y)*innerHeight/2,w=mobile?44:56;
+ const show=x>w&&x<innerWidth-w&&y>(innerWidth<800?124:97)&&y<innerHeight-65&&!used.some(([a,c,d])=>Math.abs(x-a)<w+d&&Math.abs(y-c)<32);
+ b.style.visibility=show?'visible':'hidden';if(show){used.push([x,y,w]);b.style.left=x+'px';b.style.top=y+'px'}
+ }
+ gates.forEach((v,i)=>label(v,$('pin'+i),false));
+ pedestrians.forEach(w=>label(w.a.g.position.clone().add(new T.Vector3(0,2.35,0)),w.tag,true));
+ shops.forEach((g,i)=>{
+ const x=g.position.x-pos.x,z=g.position.z-pos.z,along=x*Math.sin(yaw)+z*Math.cos(yaw),across=x*Math.cos(yaw)-z*Math.sin(yaw);
+ g.visible=!(Math.abs(across)<3.05&&along>2&&along<2.6+([1,4,7,10].includes(i)?5:3.2)/Math.tan(pitch));
+ if(!g.visible)$('pin'+i).style.visibility='hidden'
+ });
  renderer.render(scene,cam);requestAnimationFrame(frame)
  }
  $('loading').hidden=true;frame(performance.now())
