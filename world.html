@@ -37,7 +37,7 @@ const $=id=>document.getElementById(id),box=$('box'),places=[
 let data={},memoryOnly=false;
 function read(){try{data=JSON.parse(localStorage.getItem('cm-v5')||'{}')||{}}catch{memoryOnly=true}data.town??={}}
 read();
-let keys=new Set(),target=null,visit=null,near=-1,flat=false,muted=false;
+let keys=new Set(),target=null,teleport=null,near=-1,flat=false,muted=false;
 const complete=i=>!!data.town[i+'-0']&&!!data.town[i+'-1'];
 function award(i,j){
  if(!memoryOnly)read();const k=i+'-'+j;if(data.town[k])return false;
@@ -56,7 +56,7 @@ function task(){
 }
 function speak(s){
  if(muted)return;
- const fail=()=>{if($('voiceNote'))$('voiceNote').textContent='Máy chưa phát được giọng Trung. Bạn có thể xem pinyin bên dưới.'};
+ const fail=()=>{if($('voiceNote')){$('voiceNote').textContent='Máy chưa phát được giọng Trung. Hãy đọc theo pinyin.';$('help').hidden=false}};
  if(!window.speechSynthesis)return fail();
  speechSynthesis.cancel();const a=new SpeechSynthesisUtterance(s);a.lang='zh-CN';a.rate=.83;
  const v=speechSynthesis.getVoices().find(v=>/^zh[-_]CN/i.test(v.lang));if(v)a.voice=v;
@@ -69,13 +69,13 @@ function show(html){
 box.onclose=()=>{window.speechSynthesis?.cancel();task()};
 const closeBtn='<button class="close" aria-label="Đóng" id="close">×</button>';
 function mapPage(){
- show('<div class="row"><h2>Sổ hành trình</h2>'+closeBtn+'</div><p>Hoàn thành hai lượt đối thoại tại mỗi nơi để nhận một con dấu. Mỗi câu đúng lần đầu được 10 XP.</p>'+places.map((p,i)=>'<button class="place" data-go="'+i+'">'+p[0]+'　'+p[1]+'　'+(complete(i)?'✓':data.town[i+'-0']?'1/2':'0/2')+'<small>'+p[2]+' · '+p[6][0][3]+'</small></button>').join('')+'<a href="./#home">← Về Chinese Master</a>');
- box.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{box.close();go(+b.dataset.go)})
+ show('<div class="row"><h2>Sổ hành trình</h2>'+closeBtn+'</div><p>Chọn một nơi để đến ngay. Hoàn thành hai lượt đối thoại để nhận dấu. Mỗi câu đúng lần đầu được 10 XP.</p>'+places.map((p,i)=>'<button class="place" data-go="'+i+'">'+p[0]+'　'+p[1]+'　'+(complete(i)?'✓':data.town[i+'-0']?'1/2':'0/2')+'<small>'+p[2]+' · '+p[6][0][3]+'</small></button>').join('')+'<a href="./#home">← Về Chinese Master</a>');
+ box.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const i=+b.dataset.go;if(teleport)teleport(i);talk(i)})
 }
 $('map').onclick=mapPage;
 function go(i){
  const p=places[i];if(flat||near===i)return talk(i);
- target={x:p[3],z:p[4]+3.15,i,name:p[1]};task()
+ target={x:p[3],z:p[4]+3.15,i,name:p[1],at:performance.now()};task()
 }
 function talk(i,j=data.town[i+'-0']&&!complete(i)?1:0){
  const [han,name,person,,,,qs]=places[i],q=qs[j];
@@ -255,7 +255,7 @@ function createTown(){
  for(let k=0;k<26;k++){const x=(rand()>.5?1:-1)*(2.45+rand()*3.1),z=rand()*2.8-1.4;tube(scene,x,-.45,z,.48,.04,.43,0x448964);if(k%3===0)ball(scene,x,-.33,z,.29,.23,.29,0xff95ac)}
  for(let j=-5;j<=5;j++){tree(j*3,-11.4,.9+rand()*.45,j%3===0?0xf89b98:0x609762);tree(j*3,14,.78,j%2?0x427c63:0xe59755)}
  for(let side of [-1,1])for(let z of [-8,-4,3,8,11])tree(side*13,z,.9+rand()*.35,z===3?0xf98b85:0x508761);
- for(const x of [-4,4])for(const z of [-7,5])tree(x,z,.83,0xff9caa);
+ for(const x of [-4,4])for(const z of [-7])tree(x,z,.83,0xff9caa);
  for(const z of [-2.4,10.4])for(const x of [-11,11,-5,5]){tube(scene,x,1.66,z,.14,3.32,.14,wood);block(scene,x,3.24,z,1.2,.12,.13,wood);lantern(scene,x+.45,3.21,z,.8)}
  places.forEach((p,i)=>{building(p,i);character(p[3]-.78,p[4]+2.63,p[5]);gates.push(new T.Vector3(p[3],i===1||i===4?6.3:4.44,p[4]+.25))});
  const player=character(1,-2.55,0x7962f9,true);
@@ -264,6 +264,7 @@ function createTown(){
  for(let x of [-.8,.8])for(let z of [-.42,.42])tube(boat,x,.7,z,.065,1,.065,wood);block(boat,0,1.23,0,2,.16,1.2,tiles);lantern(boat,1,1.25,0,.5);
  
  let zoom=1,span=20,focus=new T.Vector3(0,0,-1.7),pos=player.g.position,route=[],oldTarget=null;
+ teleport=i=>{const p=places[i];pos.x=p[3];pos.z=p[4]+3.15;target=null;focus.x=pos.x*.6;focus.z=pos.z-2.6};
  function resize(){
  renderer.setSize(innerWidth,innerHeight,false);const ratio=innerWidth/innerHeight;
  span=Math.max(19,Math.min(27,32/ratio))/zoom;
@@ -280,7 +281,7 @@ function createTown(){
  if(!ray.ray.intersectPlane(plane,pt))return;
  const idx=places.findIndex(p=>Math.abs(pt.x-p[3])<3&&pt.z>=p[4]-4.6&&pt.z<p[4]+2.9);
  if(idx>=0)return go(idx);
- if(free(pt.x,pt.z)){target={x:pt.x,z:pt.z,name:'Đi dạo'};task()}
+ if(free(pt.x,pt.z)){target={x:pt.x,z:pt.z,name:'Đi dạo',at:performance.now()};task()}
  };
  function free(x,z){return Math.abs(x)<11.85&&z>=-4.4&&z<11.65&&(Math.abs(z)>1.88||Math.abs(x-8*Math.round(x/8))<1.18)&&!places.some(p=>Math.abs(x-p[3])<3&&z>p[4]-2.25&&z<p[4]+2.52)}
  function plan(){
@@ -298,16 +299,23 @@ function createTown(){
  }
  let last=performance.now();const held=(a,b)=>Number(keys.has(a)||keys.has(b));
  function frame(now){
- if(now-last<24&&now!==last){requestAnimationFrame(frame);return}const dt=Math.min(.085,(now-last)/1000),t=now/1000;last=now;
+ if(now-last<29&&now!==last){requestAnimationFrame(frame);return}const dt=Math.min(.085,(now-last)/1000),t=now/1000;last=now;
  let dx=held('d','ArrowRight')-held('a','ArrowLeft'),dz=held('s','ArrowDown')-held('w','ArrowUp');
  if(oldTarget!==target){oldTarget=target;route=target?plan():[]}
- if(target&&route.length){
+ const walking=!!target;
+ if(target&&route.length&&!box.open){
+ let travel=Math.max(0,now-target.at)*.009;target.at=now;
+ while(route.length){
  const to=route[0];dx=to.x-pos.x;dz=to.z-pos.z;
- if(Math.hypot(dx,dz)<.09){pos.x=to.x;pos.z=to.z;route.shift();dx=dz=0;if(!route.length){const id=target.i;target=null;task();if(id!==undefined)talk(id)}}
+ const len=Math.hypot(dx,dz);if(len>.001)player.g.rotation.y=Math.atan2(dx,dz);
+ if(len>travel){pos.x+=dx*travel/len;pos.z+=dz*travel/len;break}
+ travel-=len;pos.x=to.x;pos.z=to.z;route.shift()
  }
- const len=Math.hypot(dx,dz),speed=target?8:5.2;
- if(len&&!box.open){
- const step=Math.min(speed*dt,len)/len,x=pos.x+dx*step,z=pos.z+dz*step;
+ if(!route.length){const id=target.i;target=null;task();if(id!==undefined)talk(id)}
+ }
+ const len=Math.hypot(dx,dz);
+ if(!walking&&len&&!box.open){
+ const step=Math.min(5.2*dt,len)/len,x=pos.x+dx*step,z=pos.z+dz*step;
  if(free(x,pos.z))pos.x=x;if(free(pos.x,z))pos.z=z;
  player.g.rotation.y=Math.atan2(dx,dz)
  }
