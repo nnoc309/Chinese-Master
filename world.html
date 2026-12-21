@@ -98,10 +98,10 @@ function enter(i){
 }
 function order(i){
  const [cn,vi,icon,price]=goods[i],quote=prices[i]+'块钱。';
- show(`<div class="row"><h2>${icon} ${vi}</h2>${closeBtn}</div><p>Bạn hỏi · 这个多少钱？</p><div class="bubble"><small>${places[i][2]}</small><h3>${quote}</h3>${price} xu ảo · Ví còn ${wallet()} xu<br><button id="listenPrice">▶ Nghe giá</button></div>
+ show(`<div class="row"><h2>${icon} ${vi}</h2>${closeBtn}</div><p>Bạn hỏi · 这个多少钱？</p><div class="bubble"><small>${places[i][2]}</small><h3>${quote}</h3>${price} xu ảo · Ví còn <span id="balance">${wallet()}</span> xu<br><button id="listenPrice">▶ Nghe giá</button></div>
  <div id="receipt">${wallet()>=price?'<button class="gold" id="pay">我要这个 · Mua với '+price+' xu</button>':'<p>Hãy trò chuyện với người đi đường hoặc làm bài tại tiệm để kiếm xu.</p>'}</div><button class="place" id="backShop">← Về quầy</button>`);
  $('listenPrice').onclick=()=>speak(quote);speak(quote);$('backShop').onclick=()=>enter(i);
- if($('pay'))$('pay').onclick=()=>{if(!memoryOnly)read();if(wallet()<price)return order(i);data.coins=wallet()-price;data.bag??={};data.bag[i]=(data.bag[i]||0)+1;storeCity();$('receipt').innerHTML='<b>✓ Đã thêm '+vi.toLowerCase()+' vào túi · Còn '+wallet()+' xu</b><p>谢谢光临！ Cảm ơn bạn đã ghé!</p>';speak('谢谢光临！')}
+ if($('pay'))$('pay').onclick=()=>{if(!memoryOnly)read();if(wallet()<price)return order(i);data.coins=wallet()-price;data.bag??={};data.bag[i]=(data.bag[i]||0)+1;storeCity();$('balance').textContent=wallet();$('receipt').innerHTML='<b>✓ Đã thêm '+vi.toLowerCase()+' vào túi · Còn '+wallet()+' xu</b><p>谢谢光临！ Cảm ơn bạn đã ghé!</p>';speak('谢谢光临！')}
 }
 function bag(){
  show(`<div class="row"><h2>Túi đồ</h2>${closeBtn}</div><p>● ${wallet()} xu ảo · ${Object.values(data.bag||{}).reduce((a,b)=>a+b,0)} món</p>${goods.map((g,i)=>data.bag?.[i]?`<div class="product"><span>${g[2]}</span><b>${g[0]} · ${g[1]} × ${data.bag[i]}</b></div>`:'').join('')||'<p>Ghé một tiệm và chọn “Hỏi giá & mua” để mua món đầu tiên.</p>'}<p>Bạn bắt đầu với 40 xu. Mỗi câu đúng lần đầu tại tiệm được 5 xu. Mỗi cuộc trò chuyện ngoài phố được 3 xu.</p><small>Xu chỉ dùng trong trò chơi. Dữ liệu được lưu trên trình duyệt này.</small>`)
