@@ -18,7 +18,7 @@ dialog{color:inherit;background:#fffaf0;border:none;border-radius:26px;padding:2
 .product{display:flex;align-items:center;gap:14px;background:#f4ead4;border-radius:15px;padding:12px;margin:12px 0}.product span{font-size:31px}
 .indoors dialog{margin:auto 3vw auto auto;width:min(42vw,476px);max-height:91dvh}
 .indoors dialog::backdrop{background:transparent;backdrop-filter:none}
-.indoors header,.indoors footer,.indoors #labels{visibility:hidden!important}
+.indoors #labels,body:has(dialog[open]).indoors header,body:has(dialog[open]).indoors footer{visibility:hidden!important}
 .indoors #labels button{display:none}
 #walkers{display:none}
 .place{box-shadow:0 2px #ebdfc8}
@@ -30,10 +30,16 @@ dialog{color:inherit;background:#fffaf0;border:none;border-radius:26px;padding:2
 }
 @media(max-width:410px){.brand b{font-size:11px}.tools .glass{padding:6px}.tools button{padding:8px 6px}.brand{padding:8px}.tools{gap:3px}}
 .flat #labels{inset:18% 6% 23%;overflow:auto;gap:10px;height:59%}.flat .pin{padding:9px}
+#entry,#vendor,#out{position:fixed;transform:translate(-50%,-100%);white-space:nowrap;padding:9px 14px;border:2px solid #fff5ca;border-radius:22px;font-size:14px}
+#entry{background:#ffdb69;box-shadow:0 3px #c18a41,0 0 0 5px #ffe88c50}
+body:has(dialog[open]) #vendor,body:has(dialog[open]) #out,.indoors #zoom,.indoors #entry,.indoors .brand,.indoors #map,body:not(.indoors) #vendor,body:not(.indoors) #out,body:not(.indoors) #street{display:none}
+.indoors .tools{width:100%;justify-content:flex-end}#street{margin-right:auto}
+#task{cursor:pointer}
+@media(max-width:600px){#vendor,#out,#entry{font-size:12px;padding:7px 11px}}
 </style></head><body>
 <div id="stage"><canvas id="view" aria-label="Thành phố đèn lồng, dùng phím mũi tên để đi bộ"></canvas><div id="labels"></div></div>
 <div id="loading">Đang mở cổng phố…</div>
-<header><a class="brand glass" href="./#home" aria-label="Về Chinese Master"><span class="seal">灯</span><span><b>Thành phố đèn lồng</b><small>← Chinese Master</small></span></a><div class="tools"><div class="glass"><b id="score"></b><span class="xp" id="xp"></span></div><button id="bag">Túi <span id="coins"></span></button><button class="gold" id="map">Bản đồ</button></div></header>
+<button id="entry" hidden>Vào tiệm</button><button id="vendor" class="primary"></button><button id="out" class="gold">↓ Ra phố</button><header><a class="brand glass" href="./#home" aria-label="Về Chinese Master"><span class="seal">灯</span><span><b>Thành phố đèn lồng</b><small>← Chinese Master</small></span></a><div class="tools"><button class="gold" id="street">← Ra phố</button><div class="glass"><b id="score"></b><span class="xp" id="xp"></span></div><button id="bag">Túi <span id="coins"></span></button><button class="gold" id="map">Bản đồ</button></div></header>
 <footer><div class="glass" id="task"></div><div id="zoom"><button id="ccw" aria-label="Xoay trái">↶</button><button id="cw" aria-label="Xoay phải">↷</button><button id="reset">Đặt lại</button><button aria-label="Thu nhỏ" id="minus">−</button><button aria-label="Phóng to" id="plus">+</button></div><div id="pad"><button data-k="ArrowUp">↑</button><button data-k="ArrowLeft">←</button><button data-k="ArrowDown">↓</button><button data-k="ArrowRight">→</button></div></footer>
 <dialog id="box" aria-label="Hội thoại và địa điểm"></dialog>
 <script>
@@ -85,16 +91,22 @@ const otherVi=['Mình tên Tiểu Lâm.','Không, mình từng đến rồi.','M
 let inside=-1,closest=-1,changeScene=()=>{},pedestrians=[],promptId='',activeSpeaker=-1;
 function wallet(){return data.coins??40}
 function storeCity(){try{if(!memoryOnly)localStorage.setItem('cm-v5',JSON.stringify(data))}catch{memoryOnly=true}$('coins').textContent='● '+wallet()}
-function leaveRoom(){inside=-1;changeScene(-1);document.body.classList.remove('indoors');activeSpeaker=-1}
+let indoorAction=()=>{},zone='';
+function leaveRoom(){
+ if(inside<0)return;
+ inside=-1;changeScene(-1);document.body.classList.remove('indoors');zone='';task()
+}
+$('street').onclick=leaveRoom;
+$('entry').onclick=()=>{if(near>=0)enter(near)};
 function enter(i){
- if(!flat){inside=i;changeScene(i);document.body.classList.add('indoors')}
+ if(!flat&&inside!==i){inside=i;document.body.classList.add('indoors');changeScene(i);task();return}
  const p=places[i],g=goods[i];
  show(`<div class="row"><div><small>CHỦ TIỆM · ${p[2]}</small><h2>${p[1]}</h2></div>${closeBtn}</div>
  <div class="bubble"><h3>欢迎光临！</h3>Huānyíng guānglín!<br>Chào mừng bạn ghé tiệm!</div>
  <div class="product"><span>${g[2]}</span><div><b>${g[0]} · ${g[1]}</b><small>Giá ${g[3]} xu · Bạn có ${wallet()} xu</small></div></div>
  <button class="place" id="practiceShop">Hội thoại với ${p[2]} →<small>${complete(i)?'Đã nhận dấu · Luyện lại':p[6][0][3]}</small></button>
  <button id="order" class="gold">Hỏi giá & mua</button> <button id="exitRoom">Ra phố</button>`);
- $('practiceShop').onclick=()=>talk(i);$('order').onclick=()=>order(i);$('exitRoom').onclick=()=>box.close();speak('欢迎光临！')
+ $('practiceShop').onclick=()=>talk(i);$('order').onclick=()=>order(i);$('exitRoom').onclick=()=>{box.close();leaveRoom()};speak('欢迎光临！')
 }
 function order(i){
  const [cn,vi,icon,price]=goods[i],quote=prices[i]+'块钱。';
@@ -133,6 +145,11 @@ function refresh(){
  task()
 }
 function task(){
+ if(inside>=0){
+ const p=places[inside],counter=zone==='counter',door=zone==='door';
+ $('task').innerHTML='<small>'+p[1].toUpperCase()+'</small><b>'+(counter?'E · Gặp '+p[2]:door?'E · Ra phố':'Đi đến quầy')+'</b><p>Chạm sàn để đi · Chạm chủ tiệm để trò chuyện</p>';
+ $('task').onclick=()=>indoorAction(door?'door':'counter');return
+ }
  const next=places.findIndex((p,i)=>!complete(i));
  const n=near>=0?places[near]:null,passer=closest>=0?locals[closest]:null;
  $('task').innerHTML='<small>'+(flat?'BẢN ĐỒ':target?'ĐANG ĐI ĐẾN':n?'E · VÀO TIỆM':passer?'E · BẮT CHUYỆN':'DẠO PHỐ')+'</small><b>'+(target?target.name:n?n[1]+' · '+n[2]:passer?passer[0]+' · '+passer[1]:next<0?'Đã đủ 12 dấu!':'Ghé '+places[next][1].toLowerCase())+'</b><p>'+(flat?'Chạm vào địa điểm để vào tiệm.':'Kéo để xoay · WASD để đi · Chạm người để nói chuyện')+'</p>';
@@ -150,11 +167,11 @@ function show(html){
  keys.clear();target=null;box.innerHTML=html;box.scrollTop=0;if(!box.open)box.showModal();
  $('close').onclick=()=>box.close()
 }
-box.onclose=()=>{leaveRoom();window.speechSynthesis?.cancel();task()};
+box.onclose=()=>{activeSpeaker=-1;window.speechSynthesis?.cancel();task()};
 const closeBtn='<button class="close" aria-label="Đóng" id="close">×</button>';
 function mapPage(){leaveRoom();
- show('<div class="row"><h2>Bản đồ thành phố</h2>'+closeBtn+'</div><p>Chạm để vào tiệm ngay. Gặp người đi bộ ngoài phố để trò chuyện và kiếm xu.</p>'+places.map((p,i)=>'<button class="place" data-go="'+i+'">'+p[0]+'　'+p[1]+'　'+(complete(i)?'✓':data.town[i+'-0']?'1/2':'0/2')+'<small>'+p[2]+' · '+p[6][0][3]+'</small></button>').join('')+'<a href="./#home">← Về Chinese Master</a>');
- box.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const i=+b.dataset.go;if(teleport)teleport(i);enter(i)})
+ show('<div class="row"><h2>Bản đồ thành phố</h2>'+closeBtn+'</div><p>Chọn điểm đến, rồi chạm cửa để vào. Gặp người đi bộ ngoài phố để trò chuyện và kiếm xu.</p>'+places.map((p,i)=>'<button class="place" data-go="'+i+'">'+p[0]+'　'+p[1]+'　'+(complete(i)?'✓':data.town[i+'-0']?'1/2':'0/2')+'<small>'+p[2]+' · '+p[6][0][3]+'</small></button>').join('')+'<a href="./#home">← Về Chinese Master</a>');
+ box.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const i=+b.dataset.go;if(flat)return enter(i);box.close();teleport(i)})
 }
 $('map').onclick=mapPage;
 function go(i){
@@ -292,6 +309,12 @@ function createTown(){
  block(g,0,.18,0,5.6,.36,3.8,0x996c5f);block(g,0,1.55,0,5.15,2.64,3.38,cream);
  for(const x of [-2.48,-.74,.74,2.48])tube(g,x,1.64,1.8,.2,2.95,.2,wood);
  block(g,0,1.35,1.72,1.36,2.22,.13,wood);
+ block(g,0,.1,2.27,1.98,.19,.74,c);
+ for(let side of [-1,1]){
+ block(g,side*.33,1.37,1.81,.6,1.95,.06,0xaa4930);
+ block(g,side*.33,1.8,1.86,.44,.69,.04,0xffd576);
+ ball(g,side*.14,1.08,1.89,.15,.15,.12,gold)
+ }
  for(const x of [-1.6,1.6]){
  block(g,x,1.52,1.74,1.38,1.45,.12,wood);block(g,x,1.52,1.82,1.23,1.28,.08,0xffbf5c);
  for(let j=-1;j<=1;j++)block(g,x+j*.32,1.52,1.88,.055,1.32,.04,wood);
@@ -406,6 +429,18 @@ function createTown(){
  }
  const shadows=(a,w=.9)=>tube(a,0,.087,0,w,.015,w*.68,0xa87560,false);
  shadows(player.g,1.1);
+ // Expand the road network independently of the shop footprints.
+ const sx=1.35,sz=1.55;
+ const landscape=group(scene);
+ for(const obj of [...scene.children]){
+ if(obj===landscape||obj===player.g||obj===ring||obj.isLight)continue;
+ if(shops.includes(obj)){obj.position.x*=sx;obj.position.z*=sz}
+ else landscape.add(obj)
+ }
+ landscape.scale.set(sx,1,sz);
+ places.forEach((p,i)=>{p[3]*=sx;p[4]*=sz;gates[i].set(p[3],gates[i].y,p[4]+.25)});
+ for(const path of routes)for(const point of path){point[0]*=sx;point[1]*=sz}
+ player.g.position.set(0,0,-5.2);
  pedestrians=locals.map((l,i)=>{
  const a=character(0,0,palette[i]);customize(a,i);a.walker=true;a.g.scale.setScalar(.86+i%3*.045);shadows(a.g);
  const path=routes[i],pts=path.concat(path.slice(0,-1).reverse());
@@ -421,7 +456,7 @@ function createTown(){
  let d=w.d,k=0;while(k<w.distances.length-1&&d>w.distances[k])d-=w.distances[k++];
  const from=w.pts[k],to=w.pts[k+1],u=d/w.distances[k],dx=to[0]-from[0],dz=to[1]-from[1];
  const x=from[0]+u*dx,z=from[1]+u*dz;
- a.g.position.set(x,Math.abs(z)<2?.12+.23*(1-(z/2)**2):.06,z);
+ a.g.position.set(x,Math.abs(z)<2*sz?.12+.23*(1-(z/(2*sz))**2):.06,z);
  a.g.rotation.y=activeSpeaker===i?Math.atan2(pos.x-x,pos.z-z):Math.atan2(dx,dz);
  const r=Math.hypot(x-pos.x,z-pos.z);if(r<dist){nearest=i;dist=r}
  });
@@ -431,16 +466,35 @@ function createTown(){
  room.background=new T.Color(0x57342f);room.add(new T.HemisphereLight(0xfffbf2,0xffdeb3,2.4));
  const keyLight=new T.DirectionalLight(0xffe4b3,2.1);keyLight.position.set(-4,7,5);room.add(keyLight);
  const shop=group(room),shopKeeper=character(0,0,wood);room.add(shopKeeper.g);
- let interiorLamps=[],decor=null;
+ let decor=null,streetPos=null;
+ function pinRoom(id,x,y,z){
+ const v=new T.Vector3(x,y,z).project(roomCam);
+ $(id).style.left=(1+v.x)*50+'%';$(id).style.top=(1-v.y)*50+'%'
+ }
+ indoorAction=kind=>{
+ if(inside<0||box.open)return;
+ if(zone===kind){if(kind==='door')leaveRoom();else enter(inside);return}
+ keys.clear();target={x:0,z:kind==='door'?8.8:2.3,action:kind,at:performance.now()}
+ };
+ $('vendor').onclick=()=>indoorAction('counter');$('out').onclick=()=>indoorAction('door');
  function roomView(i){
  const ratio=innerWidth/innerHeight,tall=innerWidth<800;
+ if(!box.open){
+ const h=Math.max(16,13/ratio);
+ Object.assign(roomCam,{left:-h*ratio/2,right:h*ratio/2,top:h/2,bottom:-h/2});roomCam.updateProjectionMatrix();
+ roomCam.position.set(0,16,19.4);roomCam.lookAt(0,0,3.4);roomCam.updateMatrixWorld();
+ pinRoom('vendor',0,3.42,-.55);pinRoom('out',0,.18,10.2);return
+ }
  const h=tall?Math.max(9,5.25/ratio):Math.max(5.3,8/ratio);
  const cx=tall?0:Math.min(235/innerWidth,.23)*h*ratio,cy=tall?1.7-h*.29:1.62;
  Object.assign(roomCam,{left:-h*ratio/2,right:h*ratio/2,top:h/2,bottom:-h/2});roomCam.updateProjectionMatrix();
  roomCam.position.set(cx,cy+2.9,11);roomCam.lookAt(cx,cy,0);roomCam.updateMatrixWorld()
  }
  changeScene=i=>{
- if(i<0)return;
+ keys.clear();target=null;route=[];oldTarget=null;
+ closeup=false;if(i<0){scene.add(player.g,ring);pos.copy(streetPos);player.g.rotation.y=0;player.g.visible=ring.visible=true;return}
+ streetPos=pos.clone();room.add(player.g,ring);pos.set(0,.075,7.3);player.g.rotation.y=Math.PI;
+ $('vendor').textContent='● '+places[i][2]+' · Đến quầy';zone='walk';
  roomView(i);
  if(decor===i)return;decor=i;
  shop.clear();shopKeeper.g.visible=false;
@@ -448,7 +502,7 @@ function createTown(){
  const a=character(0,0,places[i][5]);room.visitor=a;room.add(a.g);customize(a,i);
  a.g.scale.setScalar(1.39);a.g.position.z=-.55;
  const c=places[i][5];
- for(let j=-9;j<=9;j++)block(shop,j*1.25,-.08,0,1.23,.12,16,j%2?0xbf7d54:0xc9895b);
+ for(let j=-9;j<=9;j++)block(shop,j*1.25,-.08,5,1.23,.12,28,j%2?0xbf7d54:0xc9895b);
  block(shop,0,2,-3.1,35,12,.2,0xffdeb2);
  for(const x of [-7,-4,-1.45,1.45,4,7])block(shop,x,2,-2.96,.18,10,.19,wood);
  for(let j=-8;j<=8;j++){block(shop,j*.72,4.15,-2.35,.69,1.24,.14,c);block(shop,j*.72,3.66,-2.26,.66,.052,.03,gold)}
@@ -468,11 +522,27 @@ function createTown(){
  block(shop,0,.57,.72,11,1.14,.98,wood);block(shop,0,1.19,.72,11.2,.16,1.27,0xd38a59);
  block(shop,0,.58,1.23,2.66,1,.07,c);block(shop,0,.58,1.27,2.35,.76,.05,cream);
  for(let j of [-3,-2,2,3])display(j*.67,1.27,.72,j);
- block(shop,0,1.29,.75,1.72,.045,.71,tiles);display(0,1.32,.75,1)
+ block(shop,0,1.29,.75,1.72,.045,.71,tiles);display(0,1.32,.75,1);
+ // Bordered runner, display islands, side walls and a recessed street exit.
+ block(shop,0,.01,5.9,3.6,.034,8.36,c);
+ for(const side of [-1,1]){
+ block(shop,side*1.64,.032,5.9,.065,.015,8,cream);
+ block(shop,side*5.77,1.36,3.6,.24,2.75,13.2,0xffdfb2);
+ block(shop,side*5.77,2.78,3.6,.35,.14,13.3,wood);
+ for(const z of [1,4,7,10])block(shop,side*5.75,1.46,z,.36,2.94,.26,wood);
+ block(shop,side*3.72,.35,5,1.9,.7,2.25,wood);
+ block(shop,side*3.72,.74,5,2.06,.13,2.4,cream);
+ for(const k of [-1,0,1])for(const n of [-1,1])display(side*3.72+n*.42,.81,5+k*.7,k);
+ block(shop,side*3.73,.37,10,4,.76,.25,wood);
+ tube(shop,side*5,.43,9,.82,.82,.82,tiles);
+ for(let j=-1;j<=1;j++)ball(shop,side*5+.24*j,1.1,9,.5,1.1-.28*Math.abs(j),.55,j?0x5e9962:0x91c678)
+ }
+ block(shop,0,.05,9.67,3.49,.06,.68,wood);
+ for(let j=-1;j<=1;j++)block(shop,j*.28,.1,9.7-Math.abs(j)*.21,.35,.04,.18,gold)
  };
 
  let zoom=1.1,span=20,focus=new T.Vector3(0,0,-1.7),pos=player.g.position,route=[],oldTarget=null;
- teleport=i=>{const p=places[i];pos.x=p[3];pos.z=p[4]+3.15;target=null;focus.x=pos.x*.6;focus.z=pos.z-2.6};
+ teleport=i=>{const p=places[i];pos.x=p[3];pos.z=p[4]+3.15;target=null;keys.clear();near=i;focus.x=pos.x;focus.z=pos.z-1.5;task()};
  function resize(){
  renderer.setSize(innerWidth,innerHeight,false);if(inside>=0)roomView(inside);const ratio=innerWidth/innerHeight;
  span=Math.max(19,Math.min(27,32/ratio))/zoom;
@@ -480,36 +550,44 @@ function createTown(){
  }
  resize();window.addEventListener('resize',resize);$('plus').onclick=()=>{zoom=Math.min(1.75,zoom+.2);resize()};$('minus').onclick=()=>{zoom=Math.max(.7,zoom-.2);resize()};
  let yaw=.24,pitch=.77,wanted=yaw,lastDrag=null,dragged=false;
- function rotate(a){wanted+=a}
+ function rotate(a){if(inside<0)wanted+=a}
  $('ccw').onclick=()=>rotate(-Math.PI/4);$('cw').onclick=()=>rotate(Math.PI/4);
  $('reset').onclick=()=>{wanted=Math.round(yaw/(2*Math.PI))*2*Math.PI;pitch=.77;zoom=1;resize()};
- $('view').onpointerdown=e=>{if(e.button!==0)return;lastDrag={x:e.clientX,y:e.clientY,yaw,pitch};dragged=false;$('view').setPointerCapture(e.pointerId)};
+ $('view').onpointerdown=e=>{dragged=false;if(inside>=0||e.button!==0)return;lastDrag={x:e.clientX,y:e.clientY,yaw,pitch};dragged=false;$('view').setPointerCapture(e.pointerId)};
  $('view').onpointermove=e=>{if(!lastDrag)return;const x=e.clientX-lastDrag.x,y=e.clientY-lastDrag.y;
  if(Math.hypot(x,y)>5)dragged=true;if(!dragged)return;
  wanted=yaw=lastDrag.yaw-x*.009;pitch=Math.max(.46,Math.min(1.31,lastDrag.pitch+y*.005))
  };
  $('view').onpointerup=$('view').onpointercancel=()=>{lastDrag=null};
- $('view').onwheel=e=>{e.preventDefault();zoom=Math.min(1.95,Math.max(.68,zoom-Math.sign(e.deltaY)*.09));resize()};
+ $('view').onwheel=e=>{e.preventDefault();if(inside>=0)return;zoom=Math.min(1.95,Math.max(.68,zoom-Math.sign(e.deltaY)*.09));resize()};
  function drive(k){keys.add(k);target=null}
  window.onkeydown=e=>{if(box.open)return;const k=e.key.length===1?e.key.toLowerCase():e.key;
  if(['w','a','s','d','ArrowUp','ArrowDown','ArrowRight','ArrowLeft'].includes(k)){e.preventDefault();drive(k)}
  if(k==='q'||k==='r')rotate(k==='q'?-.34:.34);
- if(k==='e'){if(near>=0)enter(near);else if(closest>=0)chat(closest)}};
+ if(k==='e'&&!e.repeat){if(inside>=0){if(zone!=='walk')indoorAction(zone);return}if(near>=0)enter(near);else if(closest>=0)chat(closest)}};
  window.onkeyup=e=>keys.delete(e.key.length===1?e.key.toLowerCase():e.key);window.onblur=()=>keys.clear();
  document.querySelectorAll('[data-k]').forEach(b=>{b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);drive(b.dataset.k)};b.onlostpointercapture=b.onpointerup=b.onpointercancel=()=>keys.delete(b.dataset.k)});
  const ray=new T.Raycaster(),plane=new T.Plane(new T.Vector3(0,1,0),0);
  $('view').onclick=e=>{
  if(dragged){dragged=false;return}
- const pt=new T.Vector3();ray.setFromCamera(new T.Vector2(2*e.clientX/innerWidth-1,1-2*e.clientY/innerHeight),cam);
- const hit=ray.intersectObjects([...pedestrians.map(w=>w.a.g),...shops],true)[0];
+ const pt=new T.Vector3();ray.setFromCamera(new T.Vector2(2*e.clientX/innerWidth-1,1-2*e.clientY/innerHeight),inside>=0?roomCam:cam);
+ if(inside>=0){
+ if(ray.intersectObject(room.visitor.g,true).length)return indoorAction('counter');
+ if(!ray.ray.intersectPlane(plane,pt))return;
+ if(pt.z<1.84&&Math.abs(pt.x)<5.6)return indoorAction('counter');
+ if(pt.z>9.2&&Math.abs(pt.x)<1.8)return indoorAction('door');
+ if(free(pt.x,pt.z))target={x:pt.x,z:pt.z,at:performance.now()};return
+ }
+ const hit=ray.intersectObjects([...pedestrians.map(w=>w.a.g),...shops.filter(g=>g.visible)],true)[0];
  if(hit){let g=hit.object;while(g.parent&&g.parent!==scene)g=g.parent;
  const k=pedestrians.findIndex(w=>w.a.g===g);if(k>=0)return chat(k);const n=shops.indexOf(g);if(n>=0)return go(n)}
  if(!ray.ray.intersectPlane(plane,pt))return;
  if(free(pt.x,pt.z)){target={x:pt.x,z:pt.z,name:'Đi dạo',at:performance.now()};task()}
  };
  function free(x,z){
- return Math.abs(x)<=19.75&&z>=-20.5&&z<=11.7&&(Math.abs(z)>1.88||Math.abs(x-8*Math.round(x/8))<1.18)&&
- !(Math.abs(x)<3.15&&z<-15.95)&&!places.some(p=>Math.abs(x-p[3])<3&&z>p[4]-2.25&&z<p[4]+2.52)
+ if(inside>=0)return Math.abs(x)<=5.12&&z>=1.84&&z<=9.45&&!(Math.abs(Math.abs(x)-3.72)<1.36&&Math.abs(z-5)<1.58)&&!(Math.abs(x)>4.25&&z>8.17);
+ return Math.abs(x)<=19.75*sx&&z>=-20.5*sz&&z<=11.7*sz&&(Math.abs(z)>1.88*sz||Math.abs(x-8*sx*Math.round(x/(8*sx)))<1.18*sx)&&
+ !(Math.abs(x)<3.15*sx&&z<-15.95*sz)&&!places.some(p=>Math.abs(x-p[3])<3&&z>p[4]-2.25&&z<p[4]+2.52)
  }
  function plan(){
  const round=x=>Math.round(x*2)/2;
@@ -530,18 +608,20 @@ function createTown(){
  }
  return [start]
  }
- let last=performance.now();const held=(a,b)=>Number(keys.has(a)||keys.has(b));
+ let closeup=false;let last=performance.now();const held=(a,b)=>Number(keys.has(a)||keys.has(b));
  function frame(now){
  if(now-last<29&&now!==last){requestAnimationFrame(frame);return}const dt=Math.min(.085,(now-last)/1000),t=now/1000;last=now;
- if(inside>=0){
+ if(inside>=0&&closeup!==box.open){closeup=box.open;roomView(inside)}
+ if(inside>=0&&box.open){player.g.visible=ring.visible=false;animateKeeper(t);renderer.render(room,roomCam);requestAnimationFrame(frame);return}
+ player.g.visible=ring.visible=true;
+ function animateKeeper(t){
  const a=room.visitor;a.body.position.y=.035*Math.sin(t*2);a.body.rotation.y=.075*Math.sin(t*1.6);
  a.arms[1].rotation.z=1.55+Math.sin(t*3)*.35;a.arms[0].rotation.z=-.36;
- renderer.render(room,roomCam);requestAnimationFrame(frame);return
  }
  yaw+=(wanted-yaw)*Math.min(1,dt*10);
- stroll(dt);
+ if(inside<0)stroll(dt);
  const hx=held('d','ArrowRight')-held('a','ArrowLeft'),hz=held('s','ArrowDown')-held('w','ArrowUp');
- let dx=hx*Math.cos(yaw)+hz*Math.sin(yaw),dz=hz*Math.cos(yaw)-hx*Math.sin(yaw);
+ let dx=inside>=0?hx:hx*Math.cos(yaw)+hz*Math.sin(yaw),dz=inside>=0?hz:hz*Math.cos(yaw)-hx*Math.sin(yaw),arrived;
  if(oldTarget!==target){oldTarget=target;route=target?plan():[]}
  const walking=!!target;
  if(target&&route.length&&!box.open){
@@ -552,7 +632,7 @@ function createTown(){
  if(len>travel){pos.x+=dx*travel/len;pos.z+=dz*travel/len;break}
  travel-=len;pos.x=to.x;pos.z=to.z;route.shift()
  }
- if(!route.length){const id=target.i;target=null;task();if(id!==undefined)enter(id)}
+ if(!route.length){arrived=target.action;if(target.i!==undefined||arrived==="counter")player.g.rotation.y=Math.PI;target=null;task()}
  }
  const len=Math.hypot(dx,dz);
  if(!walking&&len&&!box.open){
@@ -560,15 +640,21 @@ function createTown(){
  if(free(x,pos.z))pos.x=x;if(free(pos.x,z))pos.z=z;
  player.g.rotation.y=Math.atan2(dx,dz)
  }
- const n=places.findIndex(p=>Math.hypot(pos.x-p[3],pos.z-p[4]-3.15)<1.53);
+ const n=inside>=0?-1:places.findIndex(p=>Math.hypot(pos.x-p[3],pos.z-p[4]-3.15)<1.53);
  if(near!==n){near=n;task()}
- pos.y=Math.abs(pos.z)<2?.12+.23*(1-(pos.z/2)**2):.03;
+ pos.y=inside>=0?.075:Math.abs(pos.z)<2*sz?.12+.23*(1-(pos.z/(2*sz))**2):.06;
  ring.position.set(pos.x,pos.y+.06,pos.z);ring.scale.setScalar(1+.07*Math.sin(t*3));
  people.forEach((a,k)=>{const moving=a.walker?!a.stopped:a===player&&len>0;
  a.body.position.y=moving?.1*Math.abs(Math.sin(t*11)):.034*Math.sin(t*2+k);
  a.legs.forEach((leg,j)=>{leg.rotation.x=moving?(j?1:-1)*Math.sin(t*12)*.65:0;a.arms[j].rotation.x=-leg.rotation.x});
  a.arms[1].rotation.z=(a.walker&&(k-1===closest||k-1===activeSpeaker))?2.4+.3*Math.cos(t*10):.21;
  });
+ if(inside>=0){
+ const here=Math.abs(pos.x)<1.85?(pos.z<3.18?'counter':pos.z>8.25?'door':'walk'):'walk';
+ if(here!==zone){zone=here;task();$('vendor').textContent=places[inside][2]+(zone==='counter'?' · Trò chuyện':' · Đến quầy')}
+ if(arrived&&here===arrived){indoorAction(arrived);requestAnimationFrame(frame);return}
+ animateKeeper(t);renderer.render(room,roomCam);requestAnimationFrame(frame);return
+ }
  lamps.forEach((a,k)=>a.rotation.z=.09*Math.sin(t*1.7+k));waves.forEach((w,i)=>w.scale.x=.33+.24*Math.sin(t*1.6+i));boat.position.y=-.28+.06*Math.cos(t*2);boat.position.x=4+.43*Math.sin(t*.6);
  const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),wide=span*innerWidth/innerHeight;
  const smooth=Math.min(1,dt*7);
@@ -581,12 +667,19 @@ function createTown(){
  const show=x>w&&x<innerWidth-w&&y>(innerWidth<800?124:97)&&y<innerHeight-65&&!used.some(([a,c,d])=>Math.abs(x-a)<w+d&&Math.abs(y-c)<32);
  b.style.visibility=show?'visible':'hidden';if(show){used.push([x,y,w]);b.style.left=x+'px';b.style.top=y+'px'}
  }
- gates.forEach((v,i)=>label(v,$('pin'+i),false));
+ $('entry').hidden=near<0||!!target;
+ if(!$('entry').hidden){
+ const p=places[near],v=new T.Vector3(p[3],1.68,p[4]+1.97).project(cam);
+ $('entry').textContent='Vào '+p[1].toLowerCase()+' →';
+ $('entry').style.left=Math.max(85,Math.min(innerWidth-85,(1+v.x)*innerWidth/2))+'px';
+ $('entry').style.top=Math.max(110,Math.min(innerHeight-110,(1-v.y)*innerHeight/2))+'px'
+ }
+ gates.forEach((v,i)=>{if(i===near)$('pin'+i).style.visibility='hidden';else label(v,$('pin'+i),false)});
  pedestrians.forEach(w=>label(w.a.g.position.clone().add(new T.Vector3(0,2.35,0)),w.tag,true));
  shops.forEach((g,i)=>{
  const x=g.position.x-pos.x,z=g.position.z-pos.z,along=x*Math.sin(yaw)+z*Math.cos(yaw),across=x*Math.cos(yaw)-z*Math.sin(yaw);
  g.visible=!(Math.abs(across)<3.05&&along>2&&along<2.6+([1,4,7,10].includes(i)?5:3.2)/Math.tan(pitch));
- if(!g.visible)$('pin'+i).style.visibility='hidden'
+ if(!g.visible||i===near)$('pin'+i).style.visibility='hidden'
  });
  renderer.render(scene,cam);requestAnimationFrame(frame)
  }
